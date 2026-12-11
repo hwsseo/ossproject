@@ -12,7 +12,7 @@
 version: 2
 
 updates:
-  # ① npm 패키지 (@hwsseo/maeumi-safety) — 개발용 도구: prettier
+  # ① npm 패키지 (@hwsseo/maeumi-safety) — 개발용 도구: prettier (자동머지 검증)
   - package-ecosystem: npm
     directory: /packages/maeumi-safety
     schedule:
