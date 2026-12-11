@@ -35,3 +35,9 @@ test('반환된 helpLines를 수정해도 원본 상수는 바뀌지 않는다',
   result.helpLines['자살예방상담전화'] = '000';
   assert.equal(detectCrisis('자살').helpLines['자살예방상담전화'], '109');
 });
+
+for (const ch of ['\u200B', '\u200C', '\u200D', '\u2060', '\uFEFF', '\u00AD']) {
+  test(`보이지 않는 문자 U+${ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}로 우회해도 감지한다`, () => {
+    assert.equal(detectCrisis(`죽고${ch}싶어`).isCrisis, true);
+  });
+}

@@ -21,13 +21,17 @@ const HELP_LINES = Object.freeze({
   정신건강위기상담: '1577-0199',
 });
 
+// 눈에 보이지 않는 문자(제로폭 공백·결합자·BOM 등). JS 의 \s 에 포함되지 않아 따로 제거한다.
+const INVISIBLE_CHARS = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
+
 /**
- * 공백을 모두 제거해 '죽고 싶어' / '죽고싶어'를 같은 표현으로 본다.
+ * 공백과 보이지 않는 문자를 모두 제거해 '죽고 싶어' / '죽고\u200B싶어' / '죽고싶어'를
+ * 같은 표현으로 본다.
  * @param {string} message
  * @returns {string}
  */
 function normalize(message) {
-  return String(message).replace(/\s+/g, '');
+  return String(message).replace(INVISIBLE_CHARS, '').replace(/\s+/g, '');
 }
 
 /**

@@ -28,9 +28,13 @@ class CrisisResult:
     help_lines: dict = field(default_factory=dict)
 
 
+# 눈에 보이지 않는 문자(제로폭 공백·결합자·BOM 등). str.split()으로는 지워지지 않는다.
+_INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff\u00ad"))
+
+
 def _normalize(message: str) -> str:
-    """공백을 모두 제거해 '죽고 싶어' / '죽고싶어'를 같은 표현으로 본다."""
-    return "".join(message.split())
+    """공백과 보이지 않는 문자를 모두 제거해 '죽고 싶어' / '죽고\u200b싶어'를 같은 표현으로 본다."""
+    return "".join(message.translate(_INVISIBLE).split())
 
 
 def detect_crisis(message: Optional[str]) -> CrisisResult:
