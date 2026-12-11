@@ -1,6 +1,6 @@
 # 🔐 보안 스캔 리포트
 
-> 생성: 2026-12-12 03:32 KST · [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/48848285125)
+> 생성: 2026-12-12 03:48 KST · [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/48851185038)
 
 ## 요약
 
@@ -19,8 +19,8 @@
 |---|---|---|---|
 | npm audit | npm (packages/maeumi-safety) | ✅ 실행 | 0 |
 | pip-audit | Python (requirements.txt) | ✅ 실행 | 0 |
-| Snyk | npm (packages/maeumi-safety) | ⏭️ 건너뜀 | - |
-| Snyk | Python (requirements.txt) | ⏭️ 건너뜀 | - |
+| Snyk | npm (packages/maeumi-safety) | ✅ 실행 | 0 |
+| Snyk | Python (requirements.txt) | ✅ 실행 | 0 |
 
 ## 결과
 
