@@ -1,6 +1,6 @@
 # 📊 DORA 주간 보고서 — 2026년 50주차
 
-> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-12 02:56 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
+> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-12 03:01 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
 
 ![DORA dashboard](../metrics/dora-dashboard.png)
 
@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **1.9회 / 주** | 🔵 High | ▲ 0.3회 (개선) |
+| 🚀 배포 빈도 (Deployment Frequency) | **2.1회 / 주** | 🔵 High | ▲ 0.3회 (개선) |
 | ⏱️ 변경 리드타임 (Lead Time for Changes) | **28 min** (중앙값) | 🟢 Elite | 변화 없음 |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **7회** (성공 7 · 실패 0), 복구 0회
+- 전체 배포 **8회** (성공 8 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [15](https://github.com/hwsseo/ossproject/actions/runs/48842644616) | 12-12 03:01 | ✅ 성공 | `e617a42` fix(safety): 보이지 않는 문자로 위기 감지를 우회하는 문제 수정 (#25) | 2 min |
 | [14](https://github.com/hwsseo/ossproject/actions/runs/48841757665) | 12-12 02:56 | ✅ 성공 | `2b76932` ci(deps): 버전 범위 요구사항 PR의 자동머지 판단 사유를 명확히 표시 | 3 min |
 | [13](https://github.com/hwsseo/ossproject/actions/runs/48841167126) | 12-12 02:53 | ✅ 성공 | `3fa94ac` ci(deps): 보호 규칙이 없어도 다른 CI 체크 통과를 기다린 뒤 자동머지하도록 보완 | 4.4 d |
 
