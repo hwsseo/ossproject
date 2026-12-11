@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────
+# 🧪 npm 패키지 테스트 — PR(Dependabot npm PR 포함)에서 자동 실행
+#   Node 18·20·22 Matrix 로 @hwsseo/maeumi-safety 테스트 + 패키징 확인
+# ─────────────────────────────────────────────────────────────
+name: Package CI
+
+on:
+  pull_request:
+    paths: ["packages/**", ".github/workflows/package-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["packages/**", ".github/workflows/package-ci.yml"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: packages/maeumi-safety
+
+jobs:
+  test:
+    name: 🧪 npm test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - name: 패키지 내용 확인 (npm pack --dry-run)
+        run: npm pack --dry-run

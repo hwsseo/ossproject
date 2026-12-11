@@ -1,0 +1,34 @@
+{
+  "name": "@hwsseo/maeumi-safety",
+  "version": "1.0.0",
+  "description": "마으미(Maeumi) 위기 신호 감지 모듈 — 위험 표현을 찾아 도움 기관 안내 여부를 결정합니다.",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "maeumi",
+    "mental-health",
+    "crisis-detection",
+    "korean"
+  ],
+  "author": "Seohyeon Hwang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hwsseo/ossproject.git",
+    "directory": "packages/maeumi-safety"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
