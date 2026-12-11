@@ -125,7 +125,9 @@ curl -X POST http://localhost:8000/safety/check -H "Content-Type: application/js
 | major | 🙋 검토 | 🙋 검토 | 🙋 검토 |
 | 보안 그룹 (major 제외) | ✅ 자동 | ✅ 자동 | ✅ 자동 |
 
-"자동"은 바로 병합이 아니라 **GitHub auto-merge 예약**입니다. main 보호 규칙의 필수 체크가 통과해야만 squash 병합됩니다.
+"자동"은 바로 병합이 아니라 **CI 통과 후 병합**입니다.
+- main 보호 규칙(필수 체크)이 있으면 GitHub auto-merge를 예약해서 체크 통과 시 병합
+- 보호 규칙이 없으면 워크플로우가 다른 CI 체크가 모두 끝날 때까지 기다렸다가, 전부 성공했을 때만 squash 병합 (실패하면 병합하지 않고 `needs-review`)
 판단 결과는 PR 코멘트와 `automerge` / `needs-review` 라벨, 실행 Summary 표로 남습니다.
 
 ---
@@ -154,8 +156,7 @@ curl -X POST http://localhost:8000/safety/check -H "Content-Type: application/js
 
 1. **Settings → Actions → General → Workflow permissions** → "Read and write permissions" 선택
 2. **Settings → General → Pull Requests** → "Allow auto-merge" 체크
-3. **Settings → Rules → Rulesets(또는 Branches)** → `main` 보호 규칙 추가 → "Require status checks to pass" → 필수 체크로 `🔍 Lint (ruff)` 등 지정
-   - 보호 규칙을 켠 뒤에는 워크플로우가 main에 직접 push(버전 커밋, 리포트 커밋)할 수 있도록 **Bypass list에 GitHub Actions를 추가**하거나, 해당 규칙을 PR에만 적용하세요.
+3. (선택) main 보호 규칙 — 없어도 자동머지는 CI 결과를 기다렸다가 병합합니다. 켤 경우 npm Publish·Security Scan이 main에 직접 커밋을 push하므로 그 push가 막히지 않게 설정해야 합니다.
 4. **Settings → Code security** → "Dependabot alerts", "Dependabot security updates" 켜기
 5. Actions 탭 → **Repo Labels** 수동 실행 1회 (라벨 생성)
 6. (선택) Snyk 가입 → Auth Token → **Settings → Secrets and variables → Actions → `SNYK_TOKEN`** 등록

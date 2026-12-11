@@ -8,11 +8,11 @@
 #   ❌ major 업데이트            (1.x → 2.0)      : 자동 머지 X → needs-review 라벨 + 코멘트
 #   ❌ 런타임 의존성 minor        (fastapi 등)     : 사람이 검토
 #
-#  사전 설정 (1회)
-#   1) Settings → General → Pull Requests → "Allow auto-merge" 체크
-#   2) Settings → Rules(또는 Branches) → main 보호 규칙에서
-#      "Require status checks to pass" + 필수 체크 지정 (예: 🔍 Lint (ruff))
-#      → 필수 체크가 있어야 "통과 후 병합"이 성립함
+#  병합 방식
+#   A) main 보호 규칙(필수 체크)이 있으면 → GitHub auto-merge 예약 (체크 통과 시 자동 병합)
+#   B) 보호 규칙이 없으면 → 이 워크플로우가 다른 CI 체크가 끝날 때까지 기다렸다가
+#      모두 성공했을 때만 squash 병합 (하나라도 실패하면 병합하지 않음)
+#  사전 설정: Settings → General → Pull Requests → "Allow auto-merge" 체크
 # ─────────────────────────────────────────────────────────────
 name: Dependabot Auto-merge
 
@@ -77,7 +77,7 @@ jobs:
             echo "| 결정 | **$DECISION** — $REASON |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: ✅ 자동 머지 예약 (CI 통과 시 squash 병합)
+      - name: ✅ 자동 머지 (CI 통과 시 squash 병합)
         if: steps.policy.outputs.decision == 'auto'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -85,12 +85,36 @@ jobs:
           REASON: ${{ steps.policy.outputs.reason }}
         run: |
           gh pr edit "$PR_URL" --add-label "automerge"
-          if gh pr merge "$PR_URL" --auto --squash; then
+
+          # A) 보호 규칙이 있으면 GitHub auto-merge 예약
+          if gh pr merge "$PR_URL" --auto --squash 2>/dev/null; then
             gh pr comment "$PR_URL" --body "🤖 **자동 머지 예약됨** — $REASON. 필수 CI 체크가 통과하면 자동으로 squash 병합됩니다."
-          else
-            echo "::warning::auto-merge 를 켜지 못했습니다. Settings 에서 'Allow auto-merge'와 main 보호 규칙(필수 체크)을 확인하세요."
-            gh pr comment "$PR_URL" --body "⚠️ 자동 머지 대상($REASON)이지만 저장소 설정 때문에 auto-merge 를 켜지 못했습니다. 'Allow auto-merge'와 main 보호 규칙을 확인해 주세요."
+            exit 0
           fi
+
+          # B) 보호 규칙이 없으면 다른 CI 체크가 끝날 때까지 직접 기다림 (최대 15분)
+          echo "auto-merge 예약 불가(보호 규칙 없음) → 다른 체크 완료를 기다립니다."
+          for i in $(seq 1 60); do
+            sleep 15
+            CHECKS=$(gh pr checks "$PR_URL" --json name,bucket,workflow 2>/dev/null) || true
+            OTHERS=$(echo "${CHECKS:-[]}" | jq '[.[] | select(.workflow != "${{ github.workflow }}")]')
+            TOTAL=$(echo "$OTHERS" | jq 'length')
+            PENDING=$(echo "$OTHERS" | jq '[.[] | select(.bucket == "pending")] | length')
+            FAILED=$(echo "$OTHERS" | jq '[.[] | select(.bucket == "fail" or .bucket == "cancel")] | length')
+            echo "[$i] 체크 $TOTAL개 · 진행 중 $PENDING · 실패 $FAILED"
+            if [ "$FAILED" -gt 0 ]; then
+              gh pr edit "$PR_URL" --add-label "needs-review"
+              gh pr comment "$PR_URL" --body "❌ 자동 머지 대상($REASON)이지만 CI 체크가 실패해서 병합하지 않았습니다. 확인해 주세요."
+              exit 1
+            fi
+            if [ "$TOTAL" -gt 0 ] && [ "$PENDING" -eq 0 ]; then
+              gh pr merge "$PR_URL" --squash
+              gh pr comment "$PR_URL" --body "🤖 **자동 머지 완료** — $REASON. 다른 CI 체크 $TOTAL개가 모두 통과해서 squash 병합했습니다."
+              exit 0
+            fi
+          done
+          gh pr comment "$PR_URL" --body "⏱️ 15분 안에 CI 체크가 끝나지 않아 자동 머지를 보류했습니다. 직접 확인 후 병합해 주세요."
+          exit 1
 
       - name: 🙋 사람 검토 요청
         if: steps.policy.outputs.decision != 'auto'
