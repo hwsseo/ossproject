@@ -1,6 +1,6 @@
 # 📊 DORA 주간 보고서 — 2026년 50주차
 
-> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-12 03:03 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
+> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-12 03:06 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
 
 ![DORA dashboard](../metrics/dora-dashboard.png)
 
@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **2.6회 / 주** | 🔵 High | 변화 없음 |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **11 min** (중앙값) | 🟢 Elite | 변화 없음 |
+| 🚀 배포 빈도 (Deployment Frequency) | **2.9회 / 주** | 🔵 High | ▲ 0.3회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **10 min** (중앙값) | 🟢 Elite | ▼ 0.0h (개선) |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **10회** (성공 10 · 실패 0), 복구 0회
+- 전체 배포 **11회** (성공 11 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [18](https://github.com/hwsseo/ossproject/actions/runs/48843618114) | 12-12 03:06 | ✅ 성공 | `28d62a5` build(packages): 코드 스타일 검사용 prettier 추가 및 Package CI에 포맷 검사  | 3 min |
 | [17](https://github.com/hwsseo/ossproject/actions/runs/48842979482) | 12-12 03:03 | ✅ 성공 | `d0c9720` docs: 제출 체크리스트의 태그 항목 정정 | 0 min |
 | [16](https://github.com/hwsseo/ossproject/actions/runs/48842951560) | 12-12 03:02 | ✅ 성공 | `48efea7` ci(npm): 첫 배포(bump=none)에도 태그를 남기고, 기록용 태그 push 시 중복 배포를 건너뛰 | 1 min |
 | [15](https://github.com/hwsseo/ossproject/actions/runs/48842644616) | 12-12 03:01 | ✅ 성공 | `e617a42` fix(safety): 보이지 않는 문자로 위기 감지를 우회하는 문제 수정 (#25) | 2 min |

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T18:03:36+00:00",
+  "generated_at": "2026-12-11T18:06:49+00:00",
   "metrics": {
-    "deployment_frequency_per_week": 2.65,
-    "lead_time_hours_median": 0.18,
+    "deployment_frequency_per_week": 2.92,
+    "lead_time_hours_median": 0.17,
     "change_failure_rate_pct": 0.0,
     "mttr_hours": null,
     "counts": {
-      "total": 10,
-      "success": 10,
+      "total": 11,
+      "success": 11,
       "failure": 0,
       "restores": 0,
       "currently_failing": false
@@ -101,6 +101,14 @@
       "finished_at": "2026-12-11T18:03:09+00:00",
       "lead_hours": 0.0,
       "url": "https://github.com/hwsseo/ossproject/actions/runs/48842979482"
+    },
+    {
+      "run_number": 18,
+      "sha": "28d62a549120e78f6363f46e7bd6de291052370d",
+      "conclusion": "success",
+      "finished_at": "2026-12-11T18:06:34+00:00",
+      "lead_hours": 0.05,
+      "url": "https://github.com/hwsseo/ossproject/actions/runs/48843618114"
     }
   ]
 }
