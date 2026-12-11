@@ -4,6 +4,7 @@
 #   - PR          : 빌드만 (푸시 X) + 컨테이너 실행 검증
 #   - main push   : 빌드 → 푸시(latest, sha-xxxxxxx) → 받은 이미지로 실행 검증
 #   - v* 태그 push : 버전 태그(1.2.3, 1.2)도 함께 푸시
+#   - main push   : 검증 통과 후 같은 digest 를 Render 에 배포 (render-deploy.yml)
 # ─────────────────────────────────────────────────────────────
 name: Docker Image
 
@@ -77,7 +78,9 @@ jobs:
           load: ${{ github.event_name == 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: APP_VERSION=${{ steps.meta.outputs.version }}
+          build-args: |
+            APP_VERSION=${{ steps.meta.outputs.version }}
+            GIT_SHA=${{ github.event.pull_request.head.sha || github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -115,3 +118,17 @@ jobs:
 
       - name: 방금 푸시한 이미지(digest)로 컨테이너 실행 검증
         run: bash scripts/docker_smoke_test.sh "${{ needs.build.outputs.image }}@${{ needs.build.outputs.digest }}"
+
+  deploy:
+    name: ☁️ Render 배포
+    needs: [build, verify]
+    # main 에 push(또는 수동 실행)됐고, Render 연결 설정(MAEUMI_API_URL)이 있을 때만
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.MAEUMI_API_URL != ''
+    uses: ./.github/workflows/render-deploy.yml
+    with:
+      image_ref: ${{ needs.build.outputs.digest }}
+      expected_commit: ${{ github.sha }}
+    secrets: inherit
+    permissions:
+      contents: read
+      deployments: write

@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────
+# 🩺 가용성 모니터링 — API(Render) + Web(GitHub Pages)
+#
+#  주기: 30분마다 (GitHub 스케줄은 몇 분 늦게 실행될 수 있음) + 수동 실행
+#  점검: /health, /safety/check(기능), 웹 페이지  → scripts/uptime_check.py
+#  장애: 'incident' 라벨 이슈를 만들거나(열려 있으면 댓글로 갱신)
+#  복구: 정상으로 돌아오면 이슈에 복구 시각을 남기고 자동으로 닫음
+#
+#  ※ Render 자체도 healthCheckPath(/health)로 인스턴스를 감시해
+#    실패 시 새 배포를 중단하고 이전 버전을 유지한다 (이중 감시).
+# ─────────────────────────────────────────────────────────────
+name: Uptime Monitor
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime-monitor
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 🩺 헬스체크
+    runs-on: ubuntu-latest
+    if: vars.MAEUMI_API_URL != ''
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      API: ${{ vars.MAEUMI_API_URL }}
+      WEB: https://hwsseo.github.io/ossproject/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 점검
+        id: check
+        run: |
+          set +e
+          python3 scripts/uptime_check.py --api "$API" --web "$WEB" --json uptime.json --md uptime.md
+          RC=$?
+          echo "ok=$([ $RC -eq 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          cat uptime.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 결과 보관
+        uses: actions/upload-artifact@v4
+        with:
+          name: uptime-${{ github.run_id }}
+          path: uptime.json
+          retention-days: 14
+
+      - name: 라벨 준비
+        run: gh label create incident --color D93F0B --description "가용성 모니터링이 감지한 장애" --force
+
+      - name: 🚨 장애 이슈 생성/갱신
+        if: steps.check.outputs.ok != 'true'
+        run: |
+          NUM=$(gh issue list --label incident --state open --json number --jq '.[0].number')
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file uptime.md
+          else
+            {
+              echo "모니터링이 장애를 감지했습니다. 아래 결과를 확인하고 Render 대시보드(Events/Logs)를 점검하세요."
+              echo ""
+              cat uptime.md
+              echo ""
+              echo "**대응 순서**: ① Render Logs 확인 → ② 최근 배포가 원인이면 Actions → Render Deploy 에 이전 digest 입력해 롤백 → ③ 복구되면 이 이슈는 자동으로 닫힙니다."
+            } > body.md
+            gh issue create --title "🚨 서비스 장애: $(date -u -d '+9 hour' '+%m/%d %H:%M') KST" --label incident --body-file body.md
+          fi
+          exit 1
+
+      - name: ✅ 복구 시 이슈 닫기
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          for NUM in $(gh issue list --label incident --state open --json number --jq '.[].number'); do
+            gh issue close "$NUM" --comment "✅ 복구 확인 — $(date -u -d '+9 hour' '+%Y-%m-%d %H:%M') KST 점검에서 모든 대상이 정상입니다."
+          done

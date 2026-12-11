@@ -14,7 +14,26 @@ client = TestClient(app)
 def test_health():
     res = client.get("/health")
     assert res.status_code == 200
-    assert res.json()["status"] == "ok"
+    body = res.json()
+    assert body["status"] == "ok"
+    assert {"version", "commit", "uptime_seconds"} <= body.keys()
+
+
+def test_cors_allows_github_pages():
+    res = client.options(
+        "/safety/check",
+        headers={
+            "Origin": "https://hwsseo.github.io",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+    assert res.headers.get("access-control-allow-origin") == "https://hwsseo.github.io"
+
+
+def test_cors_blocks_unknown_origin():
+    res = client.get("/health", headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in res.headers
 
 
 def test_safety_check_crisis():
