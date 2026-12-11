@@ -33,5 +33,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
+      - name: 코드 스타일 확인 (prettier)
+        run: npm run format:check
       - name: 패키지 내용 확인 (npm pack --dry-run)
         run: npm pack --dry-run

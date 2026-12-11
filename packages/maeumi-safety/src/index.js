@@ -8,13 +8,7 @@
  */
 
 // 비교는 공백을 제거한 문자열로 하므로 키워드에도 공백을 넣지 않는다.
-const CRISIS_KEYWORDS = Object.freeze([
-  '죽고싶',
-  '자살',
-  '자해',
-  '사라지고싶',
-  '살기싫',
-]);
+const CRISIS_KEYWORDS = Object.freeze(['죽고싶', '자살', '자해', '사라지고싶', '살기싫']);
 
 const HELP_LINES = Object.freeze({
   자살예방상담전화: '109',

@@ -10,7 +10,8 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "format:check": "prettier --check src test"
   },
   "engines": {
     "node": ">=18"
@@ -30,5 +31,8 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
   }
 }
