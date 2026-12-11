@@ -165,7 +165,7 @@ curl -X POST http://localhost:8000/safety/check -H "Content-Type: application/js
 ## 6. 제출용 확인 체크리스트
 - [ ] Packages 탭에 `@hwsseo/maeumi-safety` 1.0.0, 1.0.1 두 버전
 - [ ] npm Publish 실행 Summary (버전·전체 버전 목록)
-- [ ] `safety-v1.0.0`, `safety-v1.0.1` 태그 / `chore(release)` 커밋
+- [ ] `safety-v1.0.1` 태그 / `chore(release)` 커밋 (1.0.0은 npm Publish 실행 기록으로 확인)
 - [ ] Packages 탭에 `ossproject` 컨테이너 이미지 (`latest`, `sha-…` 태그)
 - [ ] Docker Image 워크플로우의 **Pull & Run 검증** 성공 로그
 - [ ] 내 PC에서 `docker run` + `curl /health` 결과
