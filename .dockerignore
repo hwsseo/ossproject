@@ -1,0 +1,16 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.venv
+node_modules
+packages
+tests
+docs
+reports
+metrics
+scripts
+주차 별 과제 사진
+*.md
