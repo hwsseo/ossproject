@@ -1,0 +1,119 @@
+# ─────────────────────────────────────────────────────────────
+# 📦 npm 패키지 배포 — @hwsseo/maeumi-safety → GitHub Packages
+#
+#  실행 방법 2가지
+#   1) Actions 탭 → "npm Publish" → [Run workflow]
+#        bump = none  : package.json 버전 그대로 배포 (첫 배포 1.0.0)
+#        bump = patch : 1.0.0 → 1.0.1 로 올린 뒤 배포 (버그 수정)
+#        bump = minor : 1.0.1 → 1.1.0 (기능 추가) / major : 2.0.0 (호환성 깨짐)
+#      → 버전 커밋 + 태그(safety-vX.Y.Z)가 자동으로 main 에 push 됨
+#   2) 로컬에서 직접 태그 push:  git tag safety-v1.0.1 && git push origin safety-v1.0.1
+#      → 태그 버전과 package.json 버전이 같아야 배포됨
+#
+#  인증: 별도 토큰 없이 GITHUB_TOKEN(packages: write)으로 배포
+# ─────────────────────────────────────────────────────────────
+name: npm Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "버전 올리기 (none = 현재 버전 그대로 배포)"
+        type: choice
+        options: [none, patch, minor, major]
+        default: patch
+  push:
+    tags: ["safety-v*.*.*"]
+
+permissions:
+  contents: write   # 버전 커밋·태그 push
+  packages: write   # GitHub Packages 배포
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: packages/maeumi-safety
+
+jobs:
+  publish:
+    name: 📦 Publish @hwsseo/maeumi-safety
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: "@hwsseo"
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 테스트
+        run: npm test
+
+      - name: 🔼 버전 올리기 (수동 실행 + bump != none)
+        if: github.event_name == 'workflow_dispatch' && inputs.bump != 'none'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          OLD=$(node -p "require('./package.json').version")
+          npm version "${{ inputs.bump }}" --no-git-tag-version
+          NEW=$(node -p "require('./package.json').version")
+          echo "버전: $OLD → $NEW"
+          git add package.json package-lock.json
+          git commit -m "chore(release): @hwsseo/maeumi-safety v$NEW"
+          git tag "safety-v$NEW"
+          git push origin "HEAD:${GITHUB_REF_NAME}" "safety-v$NEW"
+
+      - name: 🏷️ 태그와 package.json 버전 일치 확인 (태그 push)
+        if: github.event_name == 'push'
+        run: |
+          PKG=$(node -p "require('./package.json').version")
+          TAG="${GITHUB_REF_NAME#safety-v}"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::태그($TAG)와 package.json($PKG) 버전이 다릅니다."
+            exit 1
+          fi
+
+      - name: 이미 배포된 버전인지 확인
+        id: check
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VER=$(node -p "require('./package.json').version")
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          if npm view "$NAME@$VER" version >/dev/null 2>&1; then
+            echo "::error::$NAME@$VER 은 이미 배포되어 있습니다. bump=patch 로 다시 실행하세요."
+            exit 1
+          fi
+
+      - name: 🚀 GitHub Packages 에 배포
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
+
+      - name: 배포 결과 확인
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NAME="${{ steps.check.outputs.name }}"
+          VER="${{ steps.check.outputs.version }}"
+          npm view "$NAME" versions --json
+          {
+            echo "## 📦 npm 배포 완료"
+            echo "| 항목 | 값 |"
+            echo "|---|---|"
+            echo "| 패키지 | \`$NAME\` |"
+            echo "| 버전 | **$VER** |"
+            echo "| 레지스트리 | https://npm.pkg.github.com |"
+            echo "| 배포된 전체 버전 | $(npm view "$NAME" versions --json | tr -d '\n ') |"
+          } >> "$GITHUB_STEP_SUMMARY"
