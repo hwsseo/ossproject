@@ -88,14 +88,17 @@ jobs:
         run: |
           gh pr edit "$PR_URL" --add-label "automerge"
 
-          # A) 보호 규칙이 있으면 GitHub auto-merge 예약
-          if gh pr merge "$PR_URL" --auto --squash 2>/dev/null; then
+          # A) main 이 보호 브랜치(필수 체크)면 GitHub auto-merge 예약
+          #    ※ 보호 규칙이 없으면 auto-merge 는 CI 를 기다리지 않고 즉시 병합하므로 B 로 간다
+          PROTECTED=$(gh api "repos/${{ github.repository }}/branches/${{ github.base_ref }}" --jq .protected)
+          echo "보호 브랜치 여부: $PROTECTED"
+          if [ "$PROTECTED" = "true" ] && gh pr merge "$PR_URL" --auto --squash; then
             gh pr comment "$PR_URL" --body "🤖 **자동 머지 예약됨** — $REASON. 필수 CI 체크가 통과하면 자동으로 squash 병합됩니다."
             exit 0
           fi
 
           # B) 보호 규칙이 없으면 다른 CI 체크가 끝날 때까지 직접 기다림 (최대 15분)
-          echo "auto-merge 예약 불가(보호 규칙 없음) → 다른 체크 완료를 기다립니다."
+          echo "보호 규칙 없음 → 다른 CI 체크가 모두 끝날 때까지 직접 기다립니다."
           for i in $(seq 1 60); do
             sleep 15
             CHECKS=$(gh pr checks "$PR_URL" --json name,bucket,workflow 2>/dev/null) || true
