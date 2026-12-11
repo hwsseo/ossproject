@@ -1,6 +1,6 @@
 {
   "name": "@hwsseo/maeumi-safety",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "마으미(Maeumi) 위기 신호 감지 모듈 — 위험 표현을 찾아 도움 기관 안내 여부를 결정합니다.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
