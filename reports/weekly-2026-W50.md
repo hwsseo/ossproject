@@ -1,6 +1,6 @@
 # 📊 DORA 주간 보고서 — 2026년 50주차
 
-> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-12 03:32 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
+> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-12 04:24 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
 
 ![DORA dashboard](../metrics/dora-dashboard.png)
 
@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **3.7회 / 주** | 🔵 High | ▲ 0.3회 (개선) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **7 min** (중앙값) | 🟢 Elite | ▲ 0.1h (악화) |
+| 🚀 배포 빈도 (Deployment Frequency) | **4.0회 / 주** | 🔵 High | ▲ 0.3회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **10 min** (중앙값) | 🟢 Elite | ▲ 0.1h (악화) |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **14회** (성공 14 · 실패 0), 복구 0회
+- 전체 배포 **15회** (성공 15 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [22](https://github.com/hwsseo/ossproject/actions/runs/48857750610) | 12-12 04:24 | ✅ 성공 | `39aa134` docs: add week9 screenshots (패키지 배포·Docker·Dependabot·보안 스캔) | 44 min |
 | [21](https://github.com/hwsseo/ossproject/actions/runs/48848285140) | 12-12 03:32 | ✅ 성공 | `886ed19` chore(packages): 검증용으로 되돌렸던 prettier를 3.10.2로 복구 | 23 min |
 | [20](https://github.com/hwsseo/ossproject/actions/runs/48843997659) | 12-12 03:08 | ✅ 성공 | `7aa142f` test(ci): 자동머지 수정 검증을 위해 prettier를 3.10.1로 되돌림 | 0 min |
 | [19](https://github.com/hwsseo/ossproject/actions/runs/48843968630) | 12-12 03:08 | ✅ 성공 | `c24bc37` fix(ci): 보호 규칙이 없을 때 auto-merge가 CI를 기다리지 않고 즉시 병합하던 문제 수정 | 1 min |
