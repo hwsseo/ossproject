@@ -1,0 +1,103 @@
+# ─────────────────────────────────────────────────────────────
+# 🤖 Dependabot PR 자동 머지
+#
+#  자동 머지 조건 (모두 "CI 통과 후"에만 병합 — GitHub auto-merge 기능 사용)
+#   ✅ patch 업데이트            (1.2.3 → 1.2.4)  : 모든 의존성
+#   ✅ minor 업데이트            (1.2.3 → 1.3.0)  : 개발용 의존성, GitHub Actions 만
+#   ✅ 보안 업데이트 중 patch/minor (security advisory 대응)
+#   ❌ major 업데이트            (1.x → 2.0)      : 자동 머지 X → needs-review 라벨 + 코멘트
+#   ❌ 런타임 의존성 minor        (fastapi 등)     : 사람이 검토
+#
+#  사전 설정 (1회)
+#   1) Settings → General → Pull Requests → "Allow auto-merge" 체크
+#   2) Settings → Rules(또는 Branches) → main 보호 규칙에서
+#      "Require status checks to pass" + 필수 체크 지정 (예: 🔍 Lint (ruff))
+#      → 필수 체크가 있어야 "통과 후 병합"이 성립함
+# ─────────────────────────────────────────────────────────────
+name: Dependabot Auto-merge
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    name: 🤖 자동 머지 판단
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Dependabot 메타데이터 읽기
+        id: meta
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 정책 판단
+        id: policy
+        env:
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          DEP_TYPE: ${{ steps.meta.outputs.dependency-type }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          GROUP: ${{ steps.meta.outputs.dependency-group }}
+          DEPS: ${{ steps.meta.outputs.dependency-names }}
+        run: |
+          DECISION=manual
+          REASON=""
+          case "$UPDATE_TYPE" in
+            version-update:semver-patch)
+              DECISION=auto; REASON="patch 업데이트" ;;
+            version-update:semver-minor)
+              if [ "$DEP_TYPE" = "direct:development" ] || [ "$ECOSYSTEM" = "github_actions" ]; then
+                DECISION=auto; REASON="개발용/Actions minor 업데이트"
+              else
+                REASON="런타임 의존성 minor 업데이트 → 사람 검토"
+              fi ;;
+            version-update:semver-major)
+              REASON="major 업데이트 → 호환성 검토 필요" ;;
+            *)
+              REASON="업데이트 유형을 판단할 수 없음($UPDATE_TYPE)" ;;
+          esac
+          # dependabot.yml 의 보안 그룹(npm-security, pip-security)에서 온 PR
+          if [[ "$GROUP" == *-security ]] && [ "$UPDATE_TYPE" != "version-update:semver-major" ]; then
+            DECISION=auto; REASON="보안 업데이트(그룹: $GROUP)"
+          fi
+          echo "decision=$DECISION" >> "$GITHUB_OUTPUT"
+          echo "reason=$REASON" >> "$GITHUB_OUTPUT"
+          {
+            echo "## 🤖 Dependabot 자동 머지 판단"
+            echo "| 항목 | 값 |"
+            echo "|---|---|"
+            echo "| 의존성 | \`$DEPS\` |"
+            echo "| 생태계 | $ECOSYSTEM |"
+            echo "| 그룹 | ${GROUP:-없음} |"
+            echo "| 업데이트 유형 | $UPDATE_TYPE |"
+            echo "| 의존성 유형 | $DEP_TYPE |"
+            echo "| 결정 | **$DECISION** — $REASON |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: ✅ 자동 머지 예약 (CI 통과 시 squash 병합)
+        if: steps.policy.outputs.decision == 'auto'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          REASON: ${{ steps.policy.outputs.reason }}
+        run: |
+          gh pr edit "$PR_URL" --add-label "automerge"
+          if gh pr merge "$PR_URL" --auto --squash; then
+            gh pr comment "$PR_URL" --body "🤖 **자동 머지 예약됨** — $REASON. 필수 CI 체크가 통과하면 자동으로 squash 병합됩니다."
+          else
+            echo "::warning::auto-merge 를 켜지 못했습니다. Settings 에서 'Allow auto-merge'와 main 보호 규칙(필수 체크)을 확인하세요."
+            gh pr comment "$PR_URL" --body "⚠️ 자동 머지 대상($REASON)이지만 저장소 설정 때문에 auto-merge 를 켜지 못했습니다. 'Allow auto-merge'와 main 보호 규칙을 확인해 주세요."
+          fi
+
+      - name: 🙋 사람 검토 요청
+        if: steps.policy.outputs.decision != 'auto'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          REASON: ${{ steps.policy.outputs.reason }}
+        run: |
+          gh pr edit "$PR_URL" --add-label "needs-review"
+          gh pr comment "$PR_URL" --body "🙋 **자동 머지 대상이 아닙니다** — $REASON. 변경 내역(릴리스 노트)을 확인한 뒤 직접 병합해 주세요."

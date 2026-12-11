@@ -1,0 +1,94 @@
+# ─────────────────────────────────────────────────────────────
+# 🤖 Dependabot 정책
+#
+#  스케줄 : 매주 월요일 09:00 (KST)에 생태계별로 업데이트 확인
+#  그룹   : minor·patch 는 생태계별 PR 1개로 묶음 → PR 폭탄 방지
+#           major 는 묶지 않고 개별 PR (사람이 직접 검토)
+#  보안   : 보안 업데이트(security advisory)는 스케줄과 상관없이 즉시 PR,
+#           별도 그룹으로 묶어서 빨리 처리
+#  자동머지: .github/workflows/dependabot-automerge.yml 참고
+#           (patch 전부 + 개발용/Actions 의 minor 만, CI 통과 후 자동 병합)
+# ─────────────────────────────────────────────────────────────
+version: 2
+
+updates:
+  # ① npm 패키지 (@hwsseo/maeumi-safety)
+  - package-ecosystem: npm
+    directory: /packages/maeumi-safety
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    labels: [dependencies, npm]
+    commit-message:
+      prefix: "chore(deps-npm)"
+      prefix-development: "chore(deps-npm-dev)"
+      include: scope
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  # ② Python 서버 의존성 (requirements.txt, requirements-dev.txt)
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5
+    labels: [dependencies, python]
+    commit-message:
+      prefix: "chore(deps-pip)"
+      include: scope
+    groups:
+      pip-security:
+        applies-to: security-updates
+        patterns: ["*"]
+      pip-dev-tools:
+        applies-to: version-updates
+        patterns: [pytest*, ruff, httpx]
+        update-types: [minor, patch]
+      pip-runtime:
+        applies-to: version-updates
+        patterns: [fastapi, uvicorn*, starlette, pydantic*]
+        update-types: [minor, patch]
+
+  # ③ Docker 베이스 이미지 (python:3.12-slim)
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    labels: [dependencies, docker]
+    commit-message:
+      prefix: "chore(deps-docker)"
+    ignore:
+      # Python 메이저/마이너 버전(3.12 → 3.13)은 직접 테스트 후 올림
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
+  # ④ GitHub Actions (actions/checkout@v4 등)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    labels: [dependencies, github-actions]
+    commit-message:
+      prefix: "chore(deps-actions)"
+    groups:
+      actions-all:
+        patterns: ["*"]
