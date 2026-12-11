@@ -8,8 +8,8 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **2.6회 / 주** | 🔵 High | ▲ 0.5회 (개선) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **11 min** (중앙값) | 🟢 Elite | ▼ 0.3h (개선) |
+| 🚀 배포 빈도 (Deployment Frequency) | **2.6회 / 주** | 🔵 High | 변화 없음 |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **11 min** (중앙값) | 🟢 Elite | 변화 없음 |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
