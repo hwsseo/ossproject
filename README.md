@@ -5,6 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Wiki](https://img.shields.io/badge/docs-Wiki-blue.svg)](https://github.com/hwsseo/ossproject/wiki)
+[![Docker Image](https://github.com/hwsseo/ossproject/actions/workflows/docker.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/docker.yml)
+[![npm Publish](https://github.com/hwsseo/ossproject/actions/workflows/npm-publish.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/npm-publish.yml)
+[![Security Scan](https://github.com/hwsseo/ossproject/actions/workflows/security-scan.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/security-scan.yml)
 
 ## ✨ 핵심 기능
 | 기능 | 설명 |
@@ -25,13 +28,27 @@ python -m pytest -q
 ```
 자세한 안내는 Wiki의 [Getting Started](https://github.com/hwsseo/ossproject/wiki/Getting-Started)를 참고하세요.
 
+### 🐳 Docker로 실행
+```bash
+docker run --rm -p 8000:8000 ghcr.io/hwsseo/ossproject:latest
+curl http://localhost:8000/health
+```
+
+### 📦 npm 패키지 (GitHub Packages)
+```bash
+npm install @hwsseo/maeumi-safety   # .npmrc 설정은 packages/maeumi-safety/README.md 참고
+```
+배포·컨테이너·보안 자동화 전체 설명: [docs/package-container-security.md](docs/package-container-security.md)
+
 ## 📁 프로젝트 구조
 ```
-server/     FastAPI 서버 (safety/: 위기 감지)
+server/     FastAPI 서버 (main.py: API 진입점, safety/: 위기 감지)
+packages/   npm 패키지 (maeumi-safety: 위기 감지 JS 버전)
 tests/      pytest 테스트
-scripts/    DORA·애자일 지표 수집 스크립트
-reports/    자동 생성 주간 보고서
-.github/    워크플로우 · 이슈/PR 템플릿
+scripts/    지표 수집 · 보안 리포트 · Docker 스모크 테스트 스크립트
+reports/    자동 생성 주간 보고서 · 보안 스캔 리포트
+.github/    워크플로우 · Dependabot · 이슈/PR 템플릿
+Dockerfile  API 서버 이미지 (GHCR 배포)
 ```
 
 ## 🤝 기여하기
