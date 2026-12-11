@@ -26,3 +26,8 @@ def test_empty_message_is_safe(message):
 def test_crisis_result_includes_help_lines():
     result = detect_crisis("자해하고 싶은 생각이 들어")
     assert result.help_lines["자살예방상담전화"] == "109"
+
+
+@pytest.mark.parametrize("ch", ["\u200b", "\u200c", "\u200d", "\u2060", "\ufeff", "\u00ad"])
+def test_detects_with_invisible_characters(ch):
+    assert detect_crisis(f"죽고{ch}싶어").is_crisis
