@@ -1,0 +1,166 @@
+# ─────────────────────────────────────────────────────────────
+# 🔐 보안 스캔 자동화 — npm audit + pip-audit + Snyk → 리포트 + 이슈
+#
+#  언제:  매주 월요일 10:00 KST (Dependabot 다음) / main push / 수동 실행
+#  무엇을:
+#   - npm audit   : packages/maeumi-safety (항상 실행)
+#   - pip-audit   : requirements.txt        (항상 실행)
+#   - Snyk        : 위 두 대상 (SNYK_TOKEN 시크릿이 있을 때만 실행)
+#  결과:
+#   - reports/security-latest.md, reports/security-YYYY-Www.md 자동 커밋
+#   - Actions 실행 요약(Summary) + 아티팩트(JSON 원본)
+#   - moderate 이상 취약점이 있으면 "security-scan" 라벨 이슈를 생성/갱신
+#     취약점이 모두 사라지면 그 이슈를 자동으로 닫음
+#
+#  Snyk 켜는 법: https://app.snyk.io → Account settings → Auth Token 복사
+#               → 저장소 Settings → Secrets and variables → Actions → SNYK_TOKEN 등록
+# ─────────────────────────────────────────────────────────────
+name: Security Scan
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # 월요일 01:00 UTC = 10:00 KST
+  push:
+    branches: [main]
+    paths:
+      - "packages/maeumi-safety/package*.json"
+      - "requirements*.txt"
+      - "scripts/security_report.py"
+      - ".github/workflows/security-scan.yml"
+  workflow_dispatch:
+    inputs:
+      fail_on:
+        description: "이슈를 만들 최소 심각도"
+        type: choice
+        options: [low, moderate, high, critical]
+        default: moderate
+
+permissions:
+  contents: write   # 리포트 커밋
+  issues: write     # 이슈 생성/갱신/닫기
+
+concurrency:
+  group: security-scan
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: 🔐 Scan & Report
+    runs-on: ubuntu-latest
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      FAIL_ON: ${{ inputs.fail_on || 'moderate' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 결과 폴더 준비
+        run: mkdir -p scan
+
+      # ── 1) npm audit ───────────────────────────────────
+      - name: npm audit
+        working-directory: packages/maeumi-safety
+        run: npm audit --json > ../../scan/npm-audit.json || true
+
+      # ── 2) pip-audit ───────────────────────────────────
+      - name: pip-audit
+        run: |
+          python -m pip install --quiet pip-audit
+          pip-audit -r requirements.txt -f json -o scan/pip-audit.json || true
+
+      # ── 3) Snyk (토큰 있을 때만) ───────────────────────
+      - name: Snyk CLI 설치
+        if: env.SNYK_TOKEN != ''
+        run: npm install -g snyk
+
+      - name: Snyk — npm
+        if: env.SNYK_TOKEN != ''
+        working-directory: packages/maeumi-safety
+        run: snyk test --json > ../../scan/snyk-npm.json || true
+
+      - name: Snyk — Python
+        if: env.SNYK_TOKEN != ''
+        run: |
+          python -m pip install --quiet -r requirements.txt
+          snyk test --file=requirements.txt --package-manager=pip --command=python \
+            --json > scan/snyk-pip.json || true
+
+      - name: Snyk 건너뜀 안내
+        if: env.SNYK_TOKEN == ''
+        run: echo "::notice::SNYK_TOKEN 시크릿이 없어 Snyk 스캔을 건너뜁니다 (npm audit, pip-audit 는 실행됨)."
+
+      # ── 4) 리포트 생성 ──────────────────────────────────
+      - name: 리포트 생성
+        id: report
+        run: |
+          WEEK=$(TZ=Asia/Seoul date +%G-W%V)
+          python scripts/security_report.py \
+            --npm scan/npm-audit.json --pip scan/pip-audit.json \
+            --snyk-npm scan/snyk-npm.json --snyk-pip scan/snyk-pip.json \
+            --fail-on "$FAIL_ON" \
+            --out reports/security-latest.md --summary scan/summary.json
+          cp reports/security-latest.md "reports/security-$WEEK.md"
+          cat reports/security-latest.md >> "$GITHUB_STEP_SUMMARY"
+          echo "week=$WEEK" >> "$GITHUB_OUTPUT"
+          echo "total=$(jq .total scan/summary.json)" >> "$GITHUB_OUTPUT"
+          echo "highest=$(jq -r .highest scan/summary.json)" >> "$GITHUB_OUTPUT"
+          echo "alert=$(jq .alert scan/summary.json)" >> "$GITHUB_OUTPUT"
+
+      - name: 원본 결과 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan-${{ steps.report.outputs.week }}
+          path: scan/
+          retention-days: 30
+
+      - name: 리포트 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/security-*.md
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(security): 보안 스캔 리포트 갱신 [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      # ── 5) 이슈 자동화 ──────────────────────────────────
+      - name: 라벨 준비
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create security-scan --color B60205 --description "자동 보안 스캔 결과" --force
+
+      - name: 🚨 취약점 이슈 생성/갱신
+        if: steps.report.outputs.alert == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TOTAL: ${{ steps.report.outputs.total }}
+          HIGHEST: ${{ steps.report.outputs.highest }}
+        run: |
+          TITLE="🔐 보안 스캔: 취약점 ${TOTAL}건 발견 (최고 ${HIGHEST})"
+          NUM=$(gh issue list --label security-scan --state open --json number --jq '.[0].number')
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --title "$TITLE" --body-file reports/security-latest.md
+            gh issue comment "$NUM" --body "🔄 ${{ steps.report.outputs.week }} 스캔 결과로 갱신했습니다. (총 ${TOTAL}건, 최고 ${HIGHEST})"
+            echo "이슈 #$NUM 갱신"
+          else
+            gh issue create --title "$TITLE" --label security-scan --body-file reports/security-latest.md
+          fi
+
+      - name: ✅ 해결된 이슈 자동 닫기
+        if: steps.report.outputs.alert != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for NUM in $(gh issue list --label security-scan --state open --json number --jq '.[].number'); do
+            gh issue close "$NUM" --comment "✅ ${{ steps.report.outputs.week }} 스캔에서 기준(${FAIL_ON}) 이상 취약점이 없어 자동으로 닫습니다."
+          done
