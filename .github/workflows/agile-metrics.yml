@@ -32,10 +32,10 @@ jobs:
       - name: 잠깐 대기 (연속 이벤트 묶기)
         if: github.event_name == 'issues'
         run: sleep 20
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install matplotlib==3.9.2
@@ -45,7 +45,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: python scripts/agile_metrics.py
       - name: JSON 결과를 Artifact로 저장
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agile-metrics-${{ github.run_number }}
           path: metrics/agile-latest.json

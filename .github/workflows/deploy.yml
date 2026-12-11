@@ -30,7 +30,7 @@ jobs:
     environment: production
     steps:
       - name: 코드 가져오기
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 기본 점검 (필수 파일 확인)
         run: |
