@@ -3,14 +3,14 @@
 # 웹 데모 빌드: web/ 을 dist/ 로 복사하고 환경별 config.js 를 만든다.
 #   사용법: bash scripts/build_web.sh <출력폴더> <env> [pr번호]
 #   env  : production | preview | local
-#   API 주소는 MAEUMI_API_URL 환경변수로 받는다 (없으면 오프라인 모드)
+#   API 주소는 MAEUMI_API_URL, 커밋은 BUILD_COMMIT(없으면 GITHUB_SHA) 환경변수로 받는다
 # ─────────────────────────────────────────────────────────────
 set -euo pipefail
 
 OUT="${1:-dist}"
 ENV_NAME="${2:-local}"
 PR="${3:-}"
-COMMIT="${GITHUB_SHA:-$(git rev-parse HEAD 2>/dev/null || echo local)}"
+COMMIT="${BUILD_COMMIT:-${GITHUB_SHA:-$(git rev-parse HEAD 2>/dev/null || echo local)}}"
 API="${MAEUMI_API_URL:-}"
 
 rm -rf "$OUT"

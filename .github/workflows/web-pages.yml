@@ -87,7 +87,8 @@ jobs:
         if: github.event.action != 'closed'
         env:
           MAEUMI_API_URL: ${{ vars.MAEUMI_API_URL }}
-          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+          # GITHUB_SHA 는 GitHub 이 덮어쓰기를 막으므로 별도 변수로 PR head 커밋을 넘긴다
+          BUILD_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: bash scripts/build_web.sh dist preview ${{ github.event.number }}
 
       - name: 프리뷰 배포 / 정리
