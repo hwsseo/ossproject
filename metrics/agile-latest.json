@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12T20:43:31+00:00",
-  "cycle_time_hours_median": 0.0,
-  "cycle_time_hours_mean": 0.01,
+  "generated_at": "2026-12-12T21:20:48+00:00",
+  "cycle_time_hours_median": 0.01,
+  "cycle_time_hours_mean": 0.11,
   "current_sprint": 5,
-  "current_sprint_points": 1,
+  "current_sprint_points": 4,
   "avg_velocity": 2.5,
   "velocity": [
     {
@@ -42,8 +42,8 @@
       "sprint": 5,
       "start": "2026-12-07",
       "end": "2026-12-20",
-      "points": 1,
-      "issues": 1,
+      "points": 4,
+      "issues": 4,
       "in_progress": true
     }
   ],
@@ -816,13 +816,31 @@
     }
   ],
   "counts": {
-    "issues": 25,
-    "closed": 4,
-    "open": 21,
-    "points_total": 63,
-    "points_done": 11
+    "issues": 27,
+    "closed": 7,
+    "open": 20,
+    "points_total": 65,
+    "points_done": 14
   },
   "issues": [
+    {
+      "number": 43,
+      "title": "⏪ Canary 자동 롤백: self_care_tips → 10%",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T21:19:46+00:00",
+      "closed": "2026-12-12T21:20:15+00:00",
+      "cycle_hours": 0.01
+    },
+    {
+      "number": 42,
+      "title": "⏪ Canary 자동 롤백: self_care_tips → 0.0%",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T21:15:02+00:00",
+      "closed": "2026-12-12T21:20:16+00:00",
+      "cycle_hours": 0.09
+    },
     {
       "number": 36,
       "title": "[실험 백로그 E6] 상황별 기관 추천 (산후·간병·청년)",
@@ -883,8 +901,8 @@
       "points": 1,
       "milestone": null,
       "created": "2026-12-12T20:42:17+00:00",
-      "closed": null,
-      "cycle_hours": null
+      "closed": "2026-12-12T21:20:18+00:00",
+      "cycle_hours": 0.63
     },
     {
       "number": 26,
