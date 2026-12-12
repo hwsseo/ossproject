@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **5.6회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **28 min** (중앙값) | 🟢 Elite | ▲ 0.4h (악화) |
+| 🚀 배포 빈도 (Deployment Frequency) | **5.8회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **27 min** (중앙값) | 🟢 Elite | ▼ 0.0h (개선) |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **22회** (성공 22 · 실패 0), 복구 0회
+- 전체 배포 **23회** (성공 23 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [30](https://github.com/hwsseo/ossproject/actions/runs/49025629307) | 12-13 06:00 | ✅ 성공 | `6e39605` Merge pull request #37 from hwsseo/exp/week13-ab-experiment | 11 min |
 | [29](https://github.com/hwsseo/ossproject/actions/runs/49025598552) | 12-13 06:00 | ✅ 성공 | `f2c5e0d` Merge pull request #29 from hwsseo/feat/feature-flags-tdd | 44 min |
 | [28](https://github.com/hwsseo/ossproject/actions/runs/49020031636) | 12-13 05:05 | ✅ 성공 | `059682a` docs: add week10 Render 자동 배포 캡처 | 5 min |
 | [27](https://github.com/hwsseo/ossproject/actions/runs/49018868660) | 12-13 04:53 | ✅ 성공 | `6002d8e` docs: add week10 screenshots (Pages 자동 배포·PR 프리뷰·Render 배포·모 | 2 min |

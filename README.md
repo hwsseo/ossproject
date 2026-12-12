@@ -80,8 +80,8 @@ render.yaml Render Blueprint (인프라 정의)
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **5.6회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **28 min** (중앙값) | 🟢 Elite | ▲ 0.4h (악화) |
+| 🚀 배포 빈도 (Deployment Frequency) | **5.8회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **27 min** (중앙값) | 🟢 Elite | ▼ 0.0h (개선) |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 <!-- DORA:END -->
