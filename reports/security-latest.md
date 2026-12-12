@@ -1,6 +1,6 @@
 # 🔐 보안 스캔 리포트
 
-> 생성: 2026-12-12 03:48 KST · [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/48851185038)
+> 생성: 2026-12-13 06:00 KST · [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/49025598545)
 
 ## 요약
 
