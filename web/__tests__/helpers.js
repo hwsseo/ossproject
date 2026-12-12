@@ -12,10 +12,9 @@ function loadPage(config, fetchImpl, scripts) {
   global.fetch = fetchImpl;
   window.fetch = fetchImpl;
   const list = scripts || pageScripts(html);
-  list.forEach((file) => {
-    const code = fs.readFileSync(path.join(WEB, file), 'utf8');
-    // eslint-disable-next-line no-new-func
-    new Function('window', 'document', code).call(window, window, document);
+  // require 로 실행해야 Jest 가 커버리지를 잰다. isolateModules 로 테스트마다 새로 실행.
+  jest.isolateModules(() => {
+    list.forEach((file) => require(path.join(WEB, file)));
   });
 }
 
