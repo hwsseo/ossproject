@@ -1,0 +1,92 @@
+# ─────────────────────────────────────────────────────────────
+# [12주차 선택] Playwright E2E — 실패하면 스크린샷·트레이스·리포트를 아티팩트로 저장
+#   API(uvicorn) + 웹(빌드 결과 정적 서버)을 띄우고 실제 브라우저로 시나리오를 돈다.
+#   수동 실행 시 force_fail=true 로 일부러 실패시켜 아티팩트 저장을 검증할 수 있다.
+# ─────────────────────────────────────────────────────────────
+name: E2E (Playwright)
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "server/**", "config/**", "scripts/build_web.sh", ".github/workflows/e2e.yml"]
+  pull_request:
+    paths: ["web/**", "server/**", "config/**", "scripts/build_web.sh", ".github/workflows/e2e.yml"]
+  workflow_dispatch:
+    inputs:
+      force_fail:
+        description: "일부러 실패시켜 스크린샷 아티팩트 저장을 검증"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: 🎭 Playwright E2E
+    runs-on: ubuntu-latest
+    env:
+      E2E_API_URL: http://127.0.0.1:8000
+      E2E_WEB_URL: http://127.0.0.1:5500
+      E2E_FORCE_FAIL: ${{ inputs.force_fail && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-maeumi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: API 서버 시작
+        env:
+          MAEUMI_ENV: local
+          FLAGS_URL: ""
+          ALLOWED_ORIGINS: http://127.0.0.1:5500
+          EVENTS_PATH: /tmp/e2e-events.jsonl
+          GIT_SHA: ${{ github.sha }}
+        run: |
+          nohup python -m uvicorn server.main:app --host 127.0.0.1 --port 8000 > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS "$E2E_API_URL/health" && break; sleep 1; done
+
+      - name: 웹 빌드 + 정적 서버 시작
+        env:
+          MAEUMI_API_URL: http://127.0.0.1:8000
+        run: |
+          bash scripts/build_web.sh dist local
+          nohup python -m http.server 5500 --bind 127.0.0.1 --directory dist > web.log 2>&1 &
+          for i in $(seq 1 15); do curl -fsS "$E2E_WEB_URL/" > /dev/null && break; sleep 1; done
+
+      - name: Playwright 설치
+        working-directory: web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: E2E 실행
+        working-directory: web
+        run: npx playwright test
+
+      - name: 실패 시 스크린샷·트레이스·리포트 업로드
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-failure-${{ github.run_id }}
+          path: |
+            web/test-results/
+            web/playwright-report/
+            api.log
+            web.log
+          retention-days: 14
+
+      - name: 요약
+        if: always()
+        run: |
+          {
+            echo "## 🎭 E2E 결과: ${{ job.status }}"
+            echo "- 시나리오: treatment 사용자 위기 판정 → 전화 버튼 → 실험 지표 집계 / control 기존 화면"
+            echo "- 강제 실패 모드: ${E2E_FORCE_FAIL}"
+            if [ -d web/test-results ]; then
+              echo "- 저장된 스크린샷: $(find web/test-results -name '*.png' | wc -l)개 (아티팩트 e2e-failure-${{ github.run_id }})"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
