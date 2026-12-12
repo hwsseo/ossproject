@@ -49,7 +49,7 @@ def test_disabled_experiment_assigns_nobody():
 
 
 def test_variant_is_independent_from_rollout_bucket():
-    # rollout 50% 안에 든 사용자들도 control/treatment 가 반반이어야 한다 (같은 해시를 쓰면 한쪽으로 쏠림)
+    # rollout 50% 안의 사용자도 control/treatment 가 반반이어야 한다 (같은 해시면 쏠림)
     exp = {**EXP, "rollout": 50}
     counts = Counter(
         a.variant for i in range(20000) if (a := assign("crisis_ui_v2", exp, c(f"u{i}"))).variant
