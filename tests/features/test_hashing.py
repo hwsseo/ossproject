@@ -11,9 +11,8 @@ import pytest
 
 from server.features.hashing import BUCKETS, bucket, fnv1a_32
 
-VECTORS = json.loads(
-    (Path(__file__).resolve().parents[2] / "config" / "hash-vectors.json").read_text(encoding="utf-8")
-)
+VECTOR_FILE = Path(__file__).resolve().parents[2] / "config" / "hash-vectors.json"
+VECTORS = json.loads(VECTOR_FILE.read_text(encoding="utf-8"))
 
 
 def test_fnv1a_known_values():
