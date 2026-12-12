@@ -89,9 +89,9 @@ render.yaml Render Blueprint (인프라 정의)
 <!-- AGILE:START -->
 ## 🏃 애자일 지표 (자동 갱신)
 
-> 최근 갱신: 2026-12-13 05:42 KST · [최신 애자일 보고서](reports/agile-2026-W50.md) · [원본 JSON](metrics/agile-latest.json)
+> 최근 갱신: 2026-12-13 05:43 KST · [최신 애자일 보고서](reports/agile-2026-W50.md) · [원본 JSON](metrics/agile-latest.json)
 
-![Agile dashboard](metrics/agile-dashboard.png?v=1797108171)
+![Agile dashboard](metrics/agile-dashboard.png?v=1797108211)
 
 | 지표 | 값 | 설명 |
 |---|---|---|
