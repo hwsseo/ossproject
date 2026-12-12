@@ -109,3 +109,10 @@ def test_repo_flags_json_is_valid():
     cfg = validate_config(json.loads(path.read_text(encoding="utf-8")))
     assert len(cfg["flags"]) >= 3  # 과제 요구: Feature Flag 3개 이상
     assert any(f.get("type") == "experiment" for f in cfg["flags"].values())
+
+
+def test_cache_busted_url_adds_query():
+    from server.features.config_loader import _cache_busted
+
+    assert _cache_busted("https://x/flags.json").startswith("https://x/flags.json?_=")
+    assert "&_=" in _cache_busted("https://x/flags.json?a=1")

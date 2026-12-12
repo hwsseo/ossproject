@@ -48,9 +48,15 @@ def validate_config(cfg: object) -> Dict:
     return cfg
 
 
+def _cache_busted(url: str) -> str:
+    """GitHub Pages CDN 은 최대 10분 캐시하므로 쿼리를 붙여 항상 최신 파일을 받는다."""
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}_={int(time.time())}"
+
+
 def _http_fetch(url: str, timeout: float) -> str:
     headers = {"User-Agent": "maeumi-api", "Cache-Control": "no-cache"}
-    req = urllib.request.Request(url, headers=headers)
+    req = urllib.request.Request(_cache_busted(url), headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as res:  # noqa: S310 - 설정된 URL 만 호출
         return res.read().decode("utf-8")
 
