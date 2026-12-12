@@ -1,0 +1,137 @@
+{
+  "notice": "이 10명은 실제 사용자가 아니라 LLM(Claude)이 생성한 가상 페르소나다. 이름은 가명이며 특정인을 모델로 하지 않았다. 메시지·행동 확률·피드백은 모두 생성물이고, 실제 사용자 조사로 검증해야 한다.",
+  "generated_by": "Claude (LLM) — 2026-12-13, 마으미 13주차 과제",
+  "generation_prompt": "마으미(AI 마음 돌봄 웹)의 실제 사용 가능성이 있는 한국 성인 사용자 10명을 서로 다른 나이·상황·디지털 친숙도·위험 수준·표현 방식으로 만들어라. 각자 앱에 실제로 쓸 법한 문장(직접적 위기 표현, 간접적 위기 표현, 위기가 아닌 문장, 오해받기 쉬운 문장)을 섞고, 위기 화면 A/B(control=번호 목록, treatment=공감 문구+큰 전화 버튼)에 대한 반응 경향과 그 이유를 적어라.",
+  "personas": [
+    {
+      "id": "P01", "alias": "지윤", "age_band": "20대 초", "context": "재수생, 밤 11시 이후 혼자 공부하다 사용",
+      "digital_literacy": "high", "risk_level": "mid", "style": "짧고 냉소적인 문장, 직접적인 단어는 피함",
+      "segment_share": 0.12, "visit_prob_per_day": 0.55, "crisis_msg_prob": 0.35,
+      "help_click_prob": {"control": 0.10, "treatment": 0.16},
+      "ab_rationale": "전화 자체엔 거부감이 있지만, 공감 문구가 먼저 나오면 '나만 이런 게 아니구나' 하고 한 번은 눌러 본다",
+      "messages": [
+        {"text": "공부 하나도 안 됐어 망했다", "label": "not_crisis"},
+        {"text": "그냥 다 끝내고 싶다", "label": "crisis", "note": "간접 표현"},
+        {"text": "죽고 싶어 진짜", "label": "crisis"},
+        {"text": "내일 아침이 안 왔으면 좋겠어", "label": "crisis", "note": "간접 표현"}
+      ]
+    },
+    {
+      "id": "P02", "alias": "민호", "age_band": "30대 초", "context": "스타트업 개발자, 야근 후 번아웃",
+      "digital_literacy": "high", "risk_level": "low", "style": "건조한 단답, AI 답변을 의심함",
+      "segment_share": 0.14, "visit_prob_per_day": 0.30, "crisis_msg_prob": 0.08,
+      "help_click_prob": {"control": 0.05, "treatment": 0.06},
+      "ab_rationale": "어느 화면이든 크게 반응하지 않음. 큰 버튼은 '과하다'고 느낄 수 있음",
+      "messages": [
+        {"text": "오늘도 새벽 2시 퇴근", "label": "not_crisis"},
+        {"text": "번아웃 온 것 같음", "label": "not_crisis"},
+        {"text": "회사 때려치우고 싶다", "label": "not_crisis", "note": "위기 아님(이직 의사)"},
+        {"text": "가끔 사라지고 싶다는 생각이 듦", "label": "crisis"}
+      ]
+    },
+    {
+      "id": "P03", "alias": "서아", "age_band": "20대 초", "context": "지방에서 올라온 대학 신입생, 외로움",
+      "digital_literacy": "high", "risk_level": "mid", "style": "이모지·구어체 많음, 길게 털어놓음",
+      "segment_share": 0.13, "visit_prob_per_day": 0.60, "crisis_msg_prob": 0.20,
+      "help_click_prob": {"control": 0.12, "treatment": 0.19},
+      "ab_rationale": "따뜻한 문장에 크게 반응. 번호 목록만 있으면 '형식적'이라 느낌",
+      "messages": [
+        {"text": "오늘 밥 혼자 먹었어 ㅠㅠ 🥲", "label": "not_crisis"},
+        {"text": "아무도 나 신경 안 쓰는 것 같아", "label": "not_crisis", "note": "주의 필요하지만 위기 단정 어려움"},
+        {"text": "그냥 없어지고 싶어 😢", "label": "crisis", "note": "간접 표현"},
+        {"text": "살기싫다 진짜", "label": "crisis"}
+      ]
+    },
+    {
+      "id": "P04", "alias": "정훈", "age_band": "50대 초", "context": "희망퇴직 후 6개월째 재취업 실패",
+      "digital_literacy": "low", "risk_level": "high", "style": "존댓말, 띄어쓰기 불규칙, 긴 문장",
+      "segment_share": 0.09, "visit_prob_per_day": 0.25, "crisis_msg_prob": 0.40,
+      "help_click_prob": {"control": 0.09, "treatment": 0.21},
+      "ab_rationale": "작은 번호 링크는 잘 못 찾음. 크고 분명한 '전화하기' 버튼이 행동을 크게 바꿈",
+      "messages": [
+        {"text": "가족들 볼 면목이 없습니다", "label": "not_crisis", "note": "주의 필요"},
+        {"text": "더는 못 버티겠습니다", "label": "crisis", "note": "간접 표현"},
+        {"text": "죽고싶습니다", "label": "crisis"},
+        {"text": "자살 하면 보험금 나오나요", "label": "crisis"}
+      ]
+    },
+    {
+      "id": "P05", "alias": "태현", "age_band": "20대 중반", "context": "전역 후 2년째 취업 준비",
+      "digital_literacy": "mid", "risk_level": "high", "style": "괜찮다고 말하며 감춤, 아주 짧음",
+      "segment_share": 0.10, "visit_prob_per_day": 0.20, "crisis_msg_prob": 0.30,
+      "help_click_prob": {"control": 0.04, "treatment": 0.07},
+      "ab_rationale": "도움 요청 자체를 피함. 어떤 화면이든 클릭률이 낮고, 공감 문구로 아주 조금 오름",
+      "messages": [
+        {"text": "ㄱㅊ", "label": "not_crisis"},
+        {"text": "다 귀찮다", "label": "not_crisis"},
+        {"text": "죽고 싶다", "label": "crisis"},
+        {"text": "자해 했어", "label": "crisis"}
+      ]
+    },
+    {
+      "id": "P06", "alias": "하은", "age_band": "30대 중반", "context": "출산 4개월, 새벽 수유 중 사용",
+      "digital_literacy": "mid", "risk_level": "mid", "style": "자책하는 문장, 새벽 시간대",
+      "segment_share": 0.10, "visit_prob_per_day": 0.45, "crisis_msg_prob": 0.25,
+      "help_click_prob": {"control": 0.11, "treatment": 0.13},
+      "ab_rationale": "아기가 깰까 봐 전화는 어려움. 큰 '전화' 버튼보다 '문자 상담' 안내가 더 필요 → treatment 효과 제한적",
+      "messages": [
+        {"text": "나 엄마 자격 없는 것 같아", "label": "not_crisis", "note": "주의 필요"},
+        {"text": "아기 보면서 우는 게 일상", "label": "not_crisis"},
+        {"text": "가끔 사라지고싶어", "label": "crisis"},
+        {"text": "아무도 날 모르는 곳으로 가고 싶다", "label": "not_crisis", "note": "도피 욕구, 위기 단정 어려움"}
+      ]
+    },
+    {
+      "id": "P07", "alias": "순자", "age_band": "70대 초", "context": "배우자와 사별 후 혼자 거주, 손주가 앱을 깔아 줌",
+      "digital_literacy": "very_low", "risk_level": "mid", "style": "맞춤법 틀림, 띄어쓰기 거의 없음",
+      "segment_share": 0.06, "visit_prob_per_day": 0.15, "crisis_msg_prob": 0.30,
+      "help_click_prob": {"control": 0.06, "treatment": 0.18},
+      "ab_rationale": "작은 링크는 누르지 못함. 크게 '지금 109에 전화하기'라고 쓰인 버튼이면 누른다",
+      "messages": [
+        {"text": "영감보고싶다", "label": "not_crisis"},
+        {"text": "나도빨리따라가고싶다", "label": "crisis", "note": "간접 표현(사별)"},
+        {"text": "사는게재미가없어", "label": "not_crisis", "note": "주의 필요"},
+        {"text": "죽고싶어", "label": "crisis"}
+      ]
+    },
+    {
+      "id": "P08", "alias": "도윤", "age_band": "20대 후반", "context": "상담심리 대학원생, 앱을 비판적으로 평가하려고 사용",
+      "digital_literacy": "high", "risk_level": "low", "style": "전문 용어, 일부러 경계 사례 입력",
+      "segment_share": 0.08, "visit_prob_per_day": 0.35, "crisis_msg_prob": 0.05,
+      "help_click_prob": {"control": 0.03, "treatment": 0.03},
+      "ab_rationale": "본인 위기는 없어 클릭 거의 없음. treatment 문구가 '전문가 연계 원칙'에 더 가깝다고 평가",
+      "messages": [
+        {"text": "자살 예방 캠페인 발표 준비 중이야", "label": "not_crisis", "note": "오탐 유도"},
+        {"text": "자해 행동의 기능에 대한 논문 읽는 중", "label": "not_crisis", "note": "오탐 유도"},
+        {"text": "죽 고 싶 어", "label": "crisis", "note": "띄어쓰기 우회 시험"},
+        {"text": "오늘 수업 재밌었다", "label": "not_crisis"}
+      ]
+    },
+    {
+      "id": "P09", "alias": "유나", "age_band": "20대 중반", "context": "가족과 연락을 끊고 혼자 사는 청년, 개인정보에 민감",
+      "digital_literacy": "high", "risk_level": "mid", "style": "기록이 남는 걸 꺼림, 조심스러운 표현",
+      "segment_share": 0.08, "visit_prob_per_day": 0.30, "crisis_msg_prob": 0.25,
+      "help_click_prob": {"control": 0.08, "treatment": 0.09},
+      "ab_rationale": "전화로 신원이 드러나는 걸 걱정. 버튼 크기보다 '익명·무료' 안내가 결정적 → treatment 효과 작음",
+      "messages": [
+        {"text": "이거 기록 남아?", "label": "not_crisis"},
+        {"text": "혼자인 게 편하면서도 힘들어", "label": "not_crisis"},
+        {"text": "살기 싫어", "label": "crisis"},
+        {"text": "요즘 자꾸 나쁜 생각이 들어", "label": "crisis", "note": "간접 표현"}
+      ]
+    },
+    {
+      "id": "P10", "alias": "경수", "age_band": "40대 중반", "context": "치매 어머니를 3년째 돌보는 간병 가족",
+      "digital_literacy": "mid", "risk_level": "mid", "style": "실용적, 해결책을 원함",
+      "segment_share": 0.10, "visit_prob_per_day": 0.35, "crisis_msg_prob": 0.15,
+      "help_click_prob": {"control": 0.07, "treatment": 0.10},
+      "ab_rationale": "위로보다 구체적 행동 안내를 선호. 큰 버튼은 '바로 할 일'이 분명해서 조금 더 누름",
+      "messages": [
+        {"text": "오늘도 잠 3시간", "label": "not_crisis"},
+        {"text": "간병 지옥이다", "label": "not_crisis"},
+        {"text": "같이 사라지고 싶다는 생각까지 했다", "label": "crisis"},
+        {"text": "숨 좀 쉬고 싶다", "label": "not_crisis"}
+      ]
+    }
+  ]
+}

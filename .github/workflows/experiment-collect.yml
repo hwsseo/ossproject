@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+# 📥 실험 지표 수집 — 운영 서버(Render)의 이벤트를 매일 저장소에 보관
+#
+#  주기: 매일 23:47 KST (14:47 UTC) + 수동 실행
+#  동작: GET {API}/events/export → experiments/crisis-ui-v2/data/real/YYYY-MM-DD.jsonl (중복 제거)
+#        → 실제 데이터 포함해 분석 다시 실행 → 변경이 있으면 커밋
+#  이유: Render 무료 플랜은 슬립/재시작 시 /tmp 이벤트가 사라진다.
+#  개인정보: 이벤트에는 익명 ID(maeumi_uid)·이벤트명·변형만 있고 입력 문장은 없다.
+# ─────────────────────────────────────────────────────────────
+name: Experiment Collect
+
+on:
+  schedule:
+    - cron: "47 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: experiment-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: 📥 이벤트 수집
+    runs-on: ubuntu-latest
+    if: vars.MAEUMI_API_URL != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib==3.11.2
+      - run: sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
+
+      - name: 수집
+        run: python scripts/collect_events.py --api "${{ vars.MAEUMI_API_URL }}" | tee collect.txt
+
+      - name: 분석 갱신 (시뮬레이션 + 실제)
+        run: |
+          python scripts/simulate_ab.py
+          python scripts/analyze_ab.py | tee analyze.txt
+
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/crisis-ui-v2
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "📥 실험 이벤트 수집 $(TZ=Asia/Seoul date +%F) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: 요약
+        run: |
+          {
+            echo "## 📥 실험 이벤트 수집"
+            echo '```'; cat collect.txt analyze.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
