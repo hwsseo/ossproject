@@ -1,0 +1,537 @@
+{
+  "simulation": {
+    "days": [
+      "2026-11-30",
+      "2026-12-13"
+    ],
+    "n_events": 34808,
+    "overall": {
+      "metrics": {
+        "control": {
+          "exposed": 947,
+          "converted": 148,
+          "rate": 0.1562829989440338
+        },
+        "treatment": {
+          "exposed": 904,
+          "converted": 211,
+          "rate": 0.2334070796460177
+        }
+      },
+      "test": {
+        "control_rate": 0.1562829989440338,
+        "treatment_rate": 0.2334070796460177,
+        "diff": 0.0771240807019839,
+        "ci95": [
+          0.041134312653810054,
+          0.11311384875015774
+        ],
+        "relative_lift": 0.49348989476201854,
+        "z": 4.194891947075752,
+        "p_value": 2.7300169841006635e-05
+      },
+      "srm": {
+        "control": 947,
+        "treatment": 904,
+        "chi2": 0.9989195029713668,
+        "p_value": 0.3175720978353741,
+        "ok": true
+      }
+    },
+    "week1": {
+      "metrics": {
+        "control": {
+          "exposed": 620,
+          "converted": 76,
+          "rate": 0.12258064516129032
+        },
+        "treatment": {
+          "exposed": 608,
+          "converted": 117,
+          "rate": 0.1924342105263158
+        }
+      },
+      "test": {
+        "control_rate": 0.12258064516129032,
+        "treatment_rate": 0.1924342105263158,
+        "diff": 0.06985356536502547,
+        "ci95": [
+          0.02925398707062829,
+          0.11045314365942266
+        ],
+        "relative_lift": 0.5698580332409974,
+        "z": 3.3626879377593513,
+        "p_value": 0.0007718756530607575
+      }
+    },
+    "week2": {
+      "metrics": {
+        "control": {
+          "exposed": 670,
+          "converted": 82,
+          "rate": 0.12238805970149254
+        },
+        "treatment": {
+          "exposed": 598,
+          "converted": 111,
+          "rate": 0.18561872909698995
+        }
+      },
+      "test": {
+        "control_rate": 0.12238805970149254,
+        "treatment_rate": 0.18561872909698995,
+        "diff": 0.06323066939549742,
+        "ci95": [
+          0.023394153846473482,
+          0.10306718494452136
+        ],
+        "relative_lift": 0.516640835304674,
+        "z": 3.1289059779485604,
+        "p_value": 0.0017545844191559083
+      }
+    },
+    "daily": {
+      "2026-11-30": {
+        "control": {
+          "exposed": 120,
+          "converted": 15,
+          "rate": 0.125
+        },
+        "treatment": {
+          "exposed": 116,
+          "converted": 17,
+          "rate": 0.14655172413793102
+        }
+      },
+      "2026-12-01": {
+        "control": {
+          "exposed": 127,
+          "converted": 8,
+          "rate": 0.06299212598425197
+        },
+        "treatment": {
+          "exposed": 127,
+          "converted": 20,
+          "rate": 0.15748031496062992
+        }
+      },
+      "2026-12-02": {
+        "control": {
+          "exposed": 138,
+          "converted": 10,
+          "rate": 0.07246376811594203
+        },
+        "treatment": {
+          "exposed": 106,
+          "converted": 17,
+          "rate": 0.16037735849056603
+        }
+      },
+      "2026-12-03": {
+        "control": {
+          "exposed": 136,
+          "converted": 9,
+          "rate": 0.0661764705882353
+        },
+        "treatment": {
+          "exposed": 126,
+          "converted": 18,
+          "rate": 0.14285714285714285
+        }
+      },
+      "2026-12-04": {
+        "control": {
+          "exposed": 116,
+          "converted": 11,
+          "rate": 0.09482758620689655
+        },
+        "treatment": {
+          "exposed": 127,
+          "converted": 20,
+          "rate": 0.15748031496062992
+        }
+      },
+      "2026-12-05": {
+        "control": {
+          "exposed": 127,
+          "converted": 17,
+          "rate": 0.13385826771653545
+        },
+        "treatment": {
+          "exposed": 137,
+          "converted": 21,
+          "rate": 0.15328467153284672
+        }
+      },
+      "2026-12-06": {
+        "control": {
+          "exposed": 120,
+          "converted": 12,
+          "rate": 0.1
+        },
+        "treatment": {
+          "exposed": 117,
+          "converted": 12,
+          "rate": 0.10256410256410256
+        }
+      },
+      "2026-12-07": {
+        "control": {
+          "exposed": 125,
+          "converted": 8,
+          "rate": 0.064
+        },
+        "treatment": {
+          "exposed": 108,
+          "converted": 15,
+          "rate": 0.1388888888888889
+        }
+      },
+      "2026-12-08": {
+        "control": {
+          "exposed": 137,
+          "converted": 14,
+          "rate": 0.10218978102189781
+        },
+        "treatment": {
+          "exposed": 127,
+          "converted": 17,
+          "rate": 0.13385826771653545
+        }
+      },
+      "2026-12-09": {
+        "control": {
+          "exposed": 146,
+          "converted": 22,
+          "rate": 0.1506849315068493
+        },
+        "treatment": {
+          "exposed": 123,
+          "converted": 16,
+          "rate": 0.13008130081300814
+        }
+      },
+      "2026-12-10": {
+        "control": {
+          "exposed": 134,
+          "converted": 12,
+          "rate": 0.08955223880597014
+        },
+        "treatment": {
+          "exposed": 110,
+          "converted": 19,
+          "rate": 0.17272727272727273
+        }
+      },
+      "2026-12-11": {
+        "control": {
+          "exposed": 143,
+          "converted": 11,
+          "rate": 0.07692307692307693
+        },
+        "treatment": {
+          "exposed": 125,
+          "converted": 18,
+          "rate": 0.144
+        }
+      },
+      "2026-12-12": {
+        "control": {
+          "exposed": 133,
+          "converted": 11,
+          "rate": 0.08270676691729323
+        },
+        "treatment": {
+          "exposed": 97,
+          "converted": 11,
+          "rate": 0.1134020618556701
+        }
+      },
+      "2026-12-13": {
+        "control": {
+          "exposed": 111,
+          "converted": 6,
+          "rate": 0.05405405405405406
+        },
+        "treatment": {
+          "exposed": 129,
+          "converted": 23,
+          "rate": 0.17829457364341086
+        }
+      }
+    },
+    "by_segment": {
+      "P01": {
+        "metrics": {
+          "control": {
+            "exposed": 180,
+            "converted": 55,
+            "rate": 0.3055555555555556
+          },
+          "treatment": {
+            "exposed": 186,
+            "converted": 74,
+            "rate": 0.3978494623655914
+          }
+        },
+        "test": {
+          "control_rate": 0.3055555555555556,
+          "treatment_rate": 0.3978494623655914,
+          "diff": 0.0922939068100358,
+          "ci95": [
+            -0.005053715058784186,
+            0.18964152867885578
+          ],
+          "relative_lift": 0.3020527859237535,
+          "z": 1.8477247208455787,
+          "p_value": 0.06464217587324328
+        }
+      },
+      "P02": {
+        "metrics": {
+          "control": {
+            "exposed": 63,
+            "converted": 5,
+            "rate": 0.07936507936507936
+          },
+          "treatment": {
+            "exposed": 65,
+            "converted": 4,
+            "rate": 0.06153846153846154
+          }
+        },
+        "test": {
+          "control_rate": 0.07936507936507936,
+          "treatment_rate": 0.06153846153846154,
+          "diff": -0.01782661782661782,
+          "ci95": [
+            -0.10653185812170685,
+            0.07087862246847121
+          ],
+          "relative_lift": -0.22461538461538452,
+          "z": -0.39437207588877116,
+          "p_value": 0.6933063569336673
+        }
+      },
+      "P03": {
+        "metrics": {
+          "control": {
+            "exposed": 149,
+            "converted": 31,
+            "rate": 0.2080536912751678
+          },
+          "treatment": {
+            "exposed": 153,
+            "converted": 45,
+            "rate": 0.29411764705882354
+          }
+        },
+        "test": {
+          "control_rate": 0.2080536912751678,
+          "treatment_rate": 0.29411764705882354,
+          "diff": 0.08606395578365575,
+          "ci95": [
+            -0.01120350670797414,
+            0.18333141827528565
+          ],
+          "relative_lift": 0.4136622390891841,
+          "z": 1.7230687625436836,
+          "p_value": 0.0848760909198145
+        }
+      },
+      "P04": {
+        "metrics": {
+          "control": {
+            "exposed": 100,
+            "converted": 17,
+            "rate": 0.17
+          },
+          "treatment": {
+            "exposed": 88,
+            "converted": 28,
+            "rate": 0.3181818181818182
+          }
+        },
+        "test": {
+          "control_rate": 0.17,
+          "treatment_rate": 0.3181818181818182,
+          "diff": 0.14818181818181816,
+          "ci95": [
+            0.026153098225962637,
+            0.2702105381376737
+          ],
+          "relative_lift": 0.871657754010695,
+          "z": 2.375969735068074,
+          "p_value": 0.01750289835878243
+        }
+      },
+      "P05": {
+        "metrics": {
+          "control": {
+            "exposed": 86,
+            "converted": 7,
+            "rate": 0.08139534883720931
+          },
+          "treatment": {
+            "exposed": 68,
+            "converted": 5,
+            "rate": 0.07352941176470588
+          }
+        },
+        "test": {
+          "control_rate": 0.08139534883720931,
+          "treatment_rate": 0.07352941176470588,
+          "diff": -0.007865937072503423,
+          "ci95": [
+            -0.09265098659994771,
+            0.07691911245494086
+          ],
+          "relative_lift": -0.0966386554621849,
+          "z": -0.18083384428263571,
+          "p_value": 0.8564979971323055
+        }
+      },
+      "P06": {
+        "metrics": {
+          "control": {
+            "exposed": 124,
+            "converted": 14,
+            "rate": 0.11290322580645161
+          },
+          "treatment": {
+            "exposed": 107,
+            "converted": 22,
+            "rate": 0.205607476635514
+          }
+        },
+        "test": {
+          "control_rate": 0.11290322580645161,
+          "treatment_rate": 0.205607476635514,
+          "diff": 0.0927042508290624,
+          "ci95": [
+            -0.0019900698157646196,
+            0.18739857147388944
+          ],
+          "relative_lift": 0.8210947930574098,
+          "z": 1.9370454632002028,
+          "p_value": 0.05273978622790528
+        }
+      },
+      "P07": {
+        "metrics": {
+          "control": {
+            "exposed": 41,
+            "converted": 1,
+            "rate": 0.024390243902439025
+          },
+          "treatment": {
+            "exposed": 37,
+            "converted": 5,
+            "rate": 0.13513513513513514
+          }
+        },
+        "test": {
+          "control_rate": 0.024390243902439025,
+          "treatment_rate": 0.13513513513513514,
+          "diff": 0.11074489123269612,
+          "ci95": [
+            -0.00910588584685007,
+            0.23059566831224232
+          ],
+          "relative_lift": 4.540540540540541,
+          "z": 1.832828879280637,
+          "p_value": 0.06682802298117183
+        }
+      },
+      "P08": {
+        "metrics": {
+          "control": {
+            "exposed": 27,
+            "converted": 0,
+            "rate": 0.0
+          },
+          "treatment": {
+            "exposed": 28,
+            "converted": 1,
+            "rate": 0.03571428571428571
+          }
+        },
+        "test": {
+          "control_rate": 0.0,
+          "treatment_rate": 0.03571428571428571,
+          "diff": 0.03571428571428571,
+          "ci95": [
+            -0.03302434971005187,
+            0.1044529211386233
+          ],
+          "relative_lift": null,
+          "z": 0.9910312089651149,
+          "p_value": 0.32167034126560734
+        }
+      },
+      "P09": {
+        "metrics": {
+          "control": {
+            "exposed": 87,
+            "converted": 10,
+            "rate": 0.11494252873563218
+          },
+          "treatment": {
+            "exposed": 79,
+            "converted": 14,
+            "rate": 0.17721518987341772
+          }
+        },
+        "test": {
+          "control_rate": 0.11494252873563218,
+          "treatment_rate": 0.17721518987341772,
+          "diff": 0.06227266113778554,
+          "ci95": [
+            -0.04534927138803731,
+            0.16989459366360837
+          ],
+          "relative_lift": 0.5417721518987342,
+          "z": 1.139396413357324,
+          "p_value": 0.2545378512440819
+        }
+      },
+      "P10": {
+        "metrics": {
+          "control": {
+            "exposed": 90,
+            "converted": 8,
+            "rate": 0.08888888888888889
+          },
+          "treatment": {
+            "exposed": 93,
+            "converted": 13,
+            "rate": 0.13978494623655913
+          }
+        },
+        "test": {
+          "control_rate": 0.08888888888888889,
+          "treatment_rate": 0.13978494623655913,
+          "diff": 0.050896057347670234,
+          "ci95": [
+            -0.04088597440992035,
+            0.1426780891052608
+          ],
+          "relative_lift": 0.5725806451612901,
+          "z": 1.0799540073803744,
+          "p_value": 0.28016266152155445
+        }
+      }
+    }
+  },
+  "real": null,
+  "simulation_meta": {
+    "users": 3000,
+    "seed": 20261130,
+    "start": "2026-11-30",
+    "days": 14,
+    "novelty_decay": 0.3,
+    "events": 34808,
+    "generated_by": "scripts/simulate_ab.py",
+    "real_users": false
+  }
+}

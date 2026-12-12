@@ -1,0 +1,66 @@
+# ─────────────────────────────────────────────────────────────
+# 📊 주간 실험 보고서 — 매주 월요일 실험 결과를 이슈로 보고
+#
+#  주기: 매주 월 09:13 KST (월 00:13 UTC) + 수동 실행
+#  동작: 분석 실행 → report.md·차트 아티팩트 → 'experiment' 라벨 이슈 생성
+#        (같은 주 보고서 이슈가 이미 있으면 댓글로 갱신)
+# ─────────────────────────────────────────────────────────────
+name: Weekly Experiment Report
+
+on:
+  schedule:
+    - cron: "13 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    name: 📊 주간 보고서
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install matplotlib==3.11.2
+      - run: sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
+
+      - name: 분석
+        run: |
+          python scripts/simulate_ab.py
+          python scripts/analyze_ab.py | tee headline.txt
+          python scripts/evaluate_personas.py | tee -a headline.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experiment-report
+          path: |
+            experiments/crisis-ui-v2/report.md
+            experiments/crisis-ui-v2/results.json
+            experiments/crisis-ui-v2/charts/
+            experiments/personas/scenario-evaluation.md
+
+      - name: 이슈로 보고
+        run: |
+          week="$(TZ=Asia/Seoul date +%G-W%V)"
+          title="📊 주간 실험 보고서 ${week} — crisis_ui_v2"
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          {
+            echo "> 자동 생성 · [실행 기록](${run_url}) · 차트는 아티팩트 \`experiment-report\`"
+            echo
+            echo '```'; cat headline.txt; echo '```'
+            echo
+            sed '1d' experiments/crisis-ui-v2/report.md | sed 's#](charts/#](https://github.com/'"${GITHUB_REPOSITORY}"'/blob/main/experiments/crisis-ui-v2/charts/#g; s#](decision.md)#](https://github.com/'"${GITHUB_REPOSITORY}"'/blob/main/experiments/crisis-ui-v2/decision.md)#g'
+          } > body.md
+          gh label create experiment --color 8B5CF6 --description "A/B 실험·실험 백로그" 2>/dev/null || true
+          existing="$(gh issue list --label experiment --state open --search "\"${title}\" in:title" --json number -q '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file body.md
+          else
+            gh issue create --title "$title" --label experiment --body-file body.md
+          fi

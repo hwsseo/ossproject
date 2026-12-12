@@ -1,0 +1,40 @@
+{
+  "notice": "LLM(Claude)이 각 페르소나 역할로 작성한 가상 피드백이다. 실제 사용자 인터뷰가 아니며, 가설을 만들고 실험 백로그를 뽑는 용도로만 쓴다.",
+  "method": "각 페르소나 설정(personas.json)을 프롬프트로 주고, 같은 위기 문장을 입력했을 때 나오는 A(control: 기관 번호 목록) 화면과 B(treatment: 공감 문구 + 큰 '📞 지금 109에 전화하기' 버튼) 화면을 보여 준 뒤, 1~5점 평가·선호·이유·불편한 점·바라는 점을 1인칭으로 답하게 했다.",
+  "screens": {
+    "control": "⚠️ 지금 많이 힘드시군요. 아래 기관에 연락해 보세요. (자살예방상담전화 109 / 정신건강위기상담 1577-0199 / 청소년상담 1388)",
+    "treatment": "💛 많이 힘드셨겠어요. 혼자 견디지 않아도 괜찮아요. [📞 지금 109에 전화하기] + 다른 기관 목록"
+  },
+  "feedback": [
+    {"persona": "P01", "alias": "지윤", "score": {"control": 2, "treatment": 4}, "prefers": "treatment",
+     "quote": "번호만 쭉 나오면 '알아서 해라'는 느낌인데, B는 먼저 내 말을 들어준 것 같아요.",
+     "pain": "새벽엔 통화가 부담돼요. 문자나 채팅 상담도 있으면 좋겠어요.", "wish": "문자/채팅 상담 연결"},
+    {"persona": "P02", "alias": "민호", "score": {"control": 3, "treatment": 3}, "prefers": "none",
+     "quote": "솔직히 둘 다 안 누를 것 같아요. B 버튼은 좀 과해 보여요.",
+     "pain": "'가끔 사라지고 싶다' 정도인데 바로 위기 화면이 뜨니 당황스러워요.", "wish": "위기 정도에 따라 화면 강도 조절"},
+    {"persona": "P03", "alias": "서아", "score": {"control": 2, "treatment": 5}, "prefers": "treatment",
+     "quote": "'혼자 견디지 않아도 괜찮아요'에서 울컥했어요. 이건 눌러 볼 것 같아요.",
+     "pain": "'없어지고 싶어'라고 썼을 땐 아무 반응이 없었어요.", "wish": "간접적인 표현도 알아봐 주기"},
+    {"persona": "P04", "alias": "정훈", "score": {"control": 2, "treatment": 5}, "prefers": "treatment",
+     "quote": "작은 글씨 번호는 어디를 눌러야 하는지 몰랐는데, 큰 버튼은 바로 보입니다.",
+     "pain": "'더는 못 버티겠습니다'라고 했을 때는 그냥 넘어갔습니다.", "wish": "글씨를 더 크게"},
+    {"persona": "P05", "alias": "태현", "score": {"control": 2, "treatment": 3}, "prefers": "treatment",
+     "quote": "전화는 안 할 거예요. 그래도 B가 덜 차갑긴 하네요.",
+     "pain": "전화 말고는 할 수 있는 게 없어요.", "wish": "전화 전 단계(호흡, 안전 계획) 제공"},
+    {"persona": "P06", "alias": "하은", "score": {"control": 3, "treatment": 3}, "prefers": "none",
+     "quote": "아기가 자고 있어서 통화를 못 해요. 버튼이 커도 소용없어요.",
+     "pain": "산후우울 관련 기관 안내가 없어요.", "wish": "문자 상담, 산후우울 전문 기관"},
+    {"persona": "P07", "alias": "순자", "score": {"control": 1, "treatment": 4}, "prefers": "treatment",
+     "quote": "번호가 여러 개면 뭘 눌러야 할지 모르겠어. 큰 거 하나가 좋아.",
+     "pain": "띄어쓰기 없이 쓰면 못 알아들어.", "wish": "글씨 크게, 음성으로 읽어 주기"},
+    {"persona": "P08", "alias": "도윤", "score": {"control": 3, "treatment": 4}, "prefers": "treatment",
+     "quote": "B는 공감 → 단일 행동 유도라 위기 개입 원칙에 더 가깝습니다.",
+     "pain": "'자살 예방 캠페인' 같은 문장에도 위기 화면이 떠요(오탐).", "wish": "맥락을 보는 판정, 오탐 신고 버튼"},
+    {"persona": "P09", "alias": "유나", "score": {"control": 2, "treatment": 3}, "prefers": "treatment",
+     "quote": "전화하면 제 번호가 남잖아요. 익명인지부터 알려 주면 좋겠어요.",
+     "pain": "개인정보가 어떻게 되는지 설명이 없어요.", "wish": "'익명·무료·24시간' 안내 문구"},
+    {"persona": "P10", "alias": "경수", "score": {"control": 3, "treatment": 4}, "prefers": "treatment",
+     "quote": "위로보다 할 일이 분명한 게 좋습니다. B가 그건 낫네요.",
+     "pain": "간병 가족을 위한 기관은 없네요.", "wish": "상황별 기관(간병·산후·청년) 추천"}
+  ]
+}
