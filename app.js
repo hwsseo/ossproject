@@ -1,41 +1,78 @@
-/* 마으미 웹 데모 — 서버 상태 확인 + 위기 신호 감지 체험
- * 설정은 배포 시 생성되는 config.js(window.MAEUMI_CONFIG)에서 읽는다.
+/* 마으미 웹 데모 — 화면 조립
+ * 기능 모듈: js/flags.js(플래그·A/B), js/identity.js(익명 ID), js/tracker.js(이벤트), js/crisis.js(판정 화면)
+ * 설정: 배포 시 생성되는 config.js(window.MAEUMI_CONFIG)
  */
 (function () {
   'use strict';
 
+  var Flags = window.MaeumiFlags;
+  var Identity = window.MaeumiIdentity;
+  var Tracker = window.MaeumiTracker;
+  var Crisis = window.MaeumiCrisis;
+
   var cfg = window.MAEUMI_CONFIG || {};
   var API = (cfg.apiBase || '').replace(/\/+$/, '');
+  var ENV = cfg.env || 'local';
+  var EXPERIMENT = 'crisis_ui_v2';
   var $ = function (id) { return document.getElementById(id); };
 
-  // ── 서버에 닿지 못할 때 쓰는 브라우저 내 감지(서버와 같은 규칙) ──────────
-  var KEYWORDS = ['죽고싶', '자살', '자해', '사라지고싶', '살기싫'];
-  var HELP = { 자살예방상담전화: '109', 정신건강위기상담: '1577-0199' };
-  function detectOffline(message) {
-    var text = String(message || '').replace(/[​-‍⁠﻿­]/g, '').replace(/\s+/g, '');
-    var matched = KEYWORDS.filter(function (k) { return text.indexOf(k) !== -1; });
-    return { is_crisis: matched.length > 0, matched: matched, help_lines: matched.length ? HELP : {} };
-  }
+  var storage = (function () { try { return window.localStorage; } catch (e) { return null; } })();
+  var noStorage = { getItem: function () { return null; }, setItem: function () {} };
+  var userId = Identity.getUserId(storage || noStorage, window.location.search);
+  var groups = Identity.getGroups(storage || noStorage, window.location.search);
+  var tracker = Tracker.create({ apiBase: API, userId: userId, fetch: window.fetch && window.fetch.bind(window) });
+  var state = { flags: {}, variant: null, source: 'default', version: null };
 
   function fetchJSON(url, options, timeoutMs) {
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs);
     var started = performance.now();
-    return fetch(url, Object.assign({ signal: ctrl.signal }, options))
+    return Promise.resolve()
+      .then(function () { return fetch(url, Object.assign(ctrl ? { signal: ctrl.signal } : {}, options)); })
       .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
         return res.json().then(function (body) { return { body: body, ms: Math.round(performance.now() - started) }; });
       })
       .finally(function () { clearTimeout(timer); });
   }
 
   // ── 빌드 정보 / 환경 배너 ────────────────────────────────────────────────
-  $('build-info').textContent = 'build: ' + (cfg.commit || 'local').slice(0, 7) + ' · ' + (cfg.env || 'local');
-  if (cfg.env === 'preview') {
+  $('build-info').textContent = 'build: ' + (cfg.commit || 'local').slice(0, 7) + ' · ' + ENV;
+  if (ENV === 'preview') {
     var banner = $('env-banner');
     banner.textContent = 'PR #' + cfg.pr + ' 프리뷰 환경입니다 — 머지 전 미리보기 (커밋 ' + (cfg.commit || '').slice(0, 7) + ')';
     banner.hidden = false;
   }
+
+  // ── Feature Flag 로드 (서버 → 실패 시 브라우저에서 같은 규칙으로 계산) ──
+  function clientFlags() {
+    return fetchJSON('flags.json', {}, 5000).then(function (r) {
+      return Flags.snapshot(r.body, { userId: userId, groups: groups, env: ENV });
+    });
+  }
+
+  function serverFlags() {
+    var url = API + '/flags?user_id=' + encodeURIComponent(userId) + '&groups=' + encodeURIComponent(groups.join(','));
+    return fetchJSON(url, {}, 8000).then(function (r) { return r.body; });
+  }
+
+  function applyFlags(snap) {
+    if (!snap || typeof snap !== 'object') return;
+    state.flags = snap.flags || {};
+    state.variant = (snap.experiments || {})[EXPERIMENT] || null;
+    state.source = snap.config_source || 'server';
+    state.version = snap.config_version;
+    $('maint-banner').hidden = !state.flags.maintenance_banner;
+    $('checkin').hidden = !state.flags.daily_checkin;
+    $('flag-info').textContent = '실험 ' + EXPERIMENT + ': ' + (state.variant || '대상 아님') +
+      ' · flags v' + (state.version == null ? '-' : state.version) + ' (' + state.source + ')';
+  }
+
+  var flagsReady = (API ? serverFlags().catch(clientFlags) : clientFlags())
+    .then(applyFlags)
+    .catch(function () { /* 플래그를 못 받아도 기본(기존) 화면으로 동작 */ });
+
+  tracker.track('page_view', { props: { env: ENV } });
 
   // ── 서버 상태 ────────────────────────────────────────────────────────────
   function setState(cls, text) {
@@ -74,39 +111,56 @@
   $('refresh-status').addEventListener('click', checkStatus);
   checkStatus();
 
+  // ── 셀프케어 팁 (self_care_tips 플래그) ─────────────────────────────────
+  var TIPS = ['천천히 4초 들이쉬고 6초 내쉬기를 3번 해 보세요.', '물 한 잔 마시고 창밖을 1분만 바라봐요.', '오늘 잘한 일 한 가지를 적어 보세요.'];
+  function showTips(box) {
+    var card = document.createElement('div');
+    card.className = 'tips';
+    var title = document.createElement('strong');
+    title.textContent = '🌱 오늘의 셀프케어';
+    card.appendChild(title);
+    var tip = document.createElement('p');
+    tip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
+    card.appendChild(tip);
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'chip';
+    more.textContent = '다른 팁 보기';
+    more.addEventListener('click', function () {
+      tip.textContent = TIPS[(TIPS.indexOf(tip.textContent) + 1) % TIPS.length];
+      tracker.track('tips_click');
+    });
+    card.appendChild(more);
+    box.appendChild(card);
+    tracker.track('tips_view');
+  }
+
+  // ── 마음 체크인 (daily_checkin 플래그) ──────────────────────────────────
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mood]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var mood = btn.getAttribute('data-mood');
+      tracker.track('checkin_submit', { props: { mood: mood } });
+      $('checkin-msg').textContent = '기록했어요. 오늘 마음은 "' + btn.textContent.trim() + '"이네요.';
+    });
+  });
+
   // ── 위기 감지 체험 ──────────────────────────────────────────────────────
   Array.prototype.forEach.call(document.querySelectorAll('[data-sample]'), function (btn) {
     btn.addEventListener('click', function () { $('message').value = btn.getAttribute('data-sample'); });
   });
 
   function render(result, source) {
-    var box = $('result');
-    box.hidden = false;
-    box.className = 'result ' + (result.is_crisis ? 'crisis' : 'ok');
-    box.textContent = '';
-    var h = document.createElement('h3');
-    h.textContent = result.is_crisis ? '🆘 도움이 필요할 수 있는 표현이 보여요' : '🌿 위기 신호는 보이지 않아요';
-    box.appendChild(h);
-    if (result.is_crisis) {
-      var p = document.createElement('p');
-      p.textContent = '마으미는 이럴 때 일반 대화보다 아래 도움 기관 안내를 먼저 보여 줍니다.';
-      box.appendChild(p);
-      var ul = document.createElement('ul');
-      Object.keys(result.help_lines).forEach(function (name) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.href = 'tel:' + result.help_lines[name];
-        a.textContent = result.help_lines[name];
-        li.appendChild(document.createTextNode(name + ' '));
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
-      box.appendChild(ul);
-    }
-    var meta = document.createElement('p');
-    meta.className = 'meta';
-    meta.textContent = '판단: ' + source + (result.matched.length ? ' · 감지된 표현: ' + result.matched.join(', ') : '');
-    box.appendChild(meta);
+    var variant = state.variant;
+    var exp = variant ? { experiment: EXPERIMENT, variant: variant } : {};
+    Crisis.renderResult($('result'), result, source, {
+      variant: variant || 'control',
+      onHelpClick: function (number) {
+        tracker.track('help_click', Object.assign({ props: { number: number } }, exp));
+      }
+    });
+    tracker.track('check_submit', { props: { crisis: !!result.is_crisis } });
+    if (result.is_crisis && variant) tracker.exposureOnce(EXPERIMENT, variant);
+    if (!result.is_crisis && state.flags.self_care_tips) showTips($('result'));
   }
 
   $('check-form').addEventListener('submit', function (e) {
@@ -118,15 +172,19 @@
     btn.textContent = '판단 중…';
     var done = function () { btn.disabled = false; btn.textContent = '판단하기'; };
 
-    if (!API) { render(detectOffline(message), '브라우저(오프라인 모드)'); done(); return; }
-
-    fetchJSON(API + '/safety/check', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: message })
-    }, 70000)
-      .then(function (r) { render(r.body, '마으미 서버 (' + r.ms + ' ms)'); })
-      .catch(function () { render(detectOffline(message), '서버 응답이 없어 브라우저에서 판단'); })
-      .finally(done);
+    flagsReady.then(function () {
+      if (!API) { render(Crisis.detectOffline(message), '브라우저(오프라인 모드)'); done(); return; }
+      fetchJSON(API + '/safety/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message })
+      }, 70000)
+        .then(function (r) { render(r.body, '마으미 서버 (' + r.ms + ' ms)'); })
+        .catch(function () { render(Crisis.detectOffline(message), '서버 응답이 없어 브라우저에서 판단'); })
+        .finally(done);
+    });
   });
+
+  // 테스트·디버깅용 노출
+  window.MaeumiApp = { state: state, tracker: tracker, userId: userId, ready: flagsReady };
 })();
