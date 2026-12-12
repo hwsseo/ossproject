@@ -1,0 +1,42 @@
+{
+  "name": "maeumi-web",
+  "private": true,
+  "description": "마으미 웹 데모 — 단위 테스트(Jest)와 E2E(Playwright)",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "e2e": "playwright test"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "roots": [
+      "<rootDir>/__tests__"
+    ],
+    "collectCoverageFrom": [
+      "app.js",
+      "js/**/*.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "text-summary",
+      "json-summary",
+      "lcov"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 80,
+        "statements": 80,
+        "functions": 80,
+        "branches": 70
+      }
+    },
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ]
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

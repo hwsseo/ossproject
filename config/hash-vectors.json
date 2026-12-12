@@ -1,0 +1,35 @@
+{
+  "description": "서버(Python)와 웹(JS)이 같은 버킷을 계산하는지 확인하는 공용 테스트 벡터. bucket = fnv1a32(salt + ':' + user) % 10000",
+  "vectors": [
+    {
+      "salt": "crisis_ui_v2",
+      "user": "user-123",
+      "bucket": 4808
+    },
+    {
+      "salt": "self_care_tips",
+      "user": "alice",
+      "bucket": 3142
+    },
+    {
+      "salt": "daily_checkin",
+      "user": "베타테스터",
+      "bucket": 7440
+    },
+    {
+      "salt": "crisis_ui_v2",
+      "user": "2f1c9a4e-0000-4000-8000-000000000001",
+      "bucket": 2220
+    },
+    {
+      "salt": "self_care_tips",
+      "user": "user-999",
+      "bucket": 9337
+    },
+    {
+      "salt": "maintenance_banner",
+      "user": "x",
+      "bucket": 7965
+    }
+  ]
+}
