@@ -38,6 +38,13 @@
 | [7.png](7.png) | Render 배포 로그 — GHCR 이미지로 기동, `GET /health 200` 헬스체크 통과 후 "Your service is live" |
 | [8.png](8.png) | Uptime Monitor 실행 결과 — API `/health`, `/safety/check`, 웹 모두 정상 |
 
+### 4. 컨테이너 배포 자동화 (GitHub Actions → GHCR → Render)
+| 사진 | 내용 |
+|---|---|
+| [9.png](9.png) | Docker Image 워크플로우 — Build & Push → Pull & Run 검증 → Render 배포, 3단계 모두 성공 |
+| [10.png](10.png) | Render 배포 결과 — 이미지 digest `sha256:0133460…` 로 배포, 라이브 커밋 `2ee2968` 확인(이전 `815a824` → 새 버전 교체), 스모크·CORS 테스트 통과 |
+| [11.png](11.png) | Render Events — 같은 digest(`sha256:0133460…`)가 Live, Actions 에서 보낸 이미지가 그대로 배포됨 |
+
 ## 🧭 핵심 설계 요약
 - **Build once, deploy by digest**: Actions 에서 한 번 빌드한 이미지를 검증하고, 같은 digest 를 Render 에 배포 (Render 는 재빌드하지 않음)
 - **배포 검증**: `/health` 의 `commit` 이 이번 커밋과 같아야 성공 → "요청 성공"이 아닌 "새 버전이 실제로 떠 있음"을 확인
