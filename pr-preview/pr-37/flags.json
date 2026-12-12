@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-13T06:00:00+09:00",
+  "flags": {
+    "crisis_ui_v2": {
+      "type": "experiment",
+      "description": "위기 안내 화면 A/B — control: 기존 번호 목록 / treatment: 공감 문구 + 큰 '지금 109에 전화하기' 버튼 + 문자 상담 안내",
+      "owner": "hwsseo",
+      "enabled": true,
+      "envs": ["production", "preview", "local"],
+      "rollout": 100,
+      "variants": {"control": 50, "treatment": 50},
+      "metrics": {"exposure": "exposure", "conversion": "help_click"},
+      "force_variants": {"qa-control": "control", "qa-treatment": "treatment"}
+    },
+    "self_care_tips": {
+      "type": "release",
+      "description": "위기 신호가 없을 때 셀프케어 팁 카드 표시 — Canary 1→10→50→100% 로 출시",
+      "owner": "hwsseo",
+      "enabled": true,
+      "envs": ["production", "preview", "local"],
+      "rollout": 0
+    },
+    "daily_checkin": {
+      "type": "permission",
+      "description": "오늘의 마음 체크인 카드 — 베타 그룹·지정 사용자에게만",
+      "owner": "hwsseo",
+      "enabled": true,
+      "envs": ["production", "preview", "local"],
+      "rollout": 0,
+      "allow_users": ["qa-control", "qa-treatment"],
+      "allow_groups": ["beta"]
+    },
+    "maintenance_banner": {
+      "type": "ops",
+      "description": "점검·장애 안내 배너 (kill switch 용) — 평소 꺼 둠",
+      "owner": "hwsseo",
+      "enabled": false,
+      "envs": ["production", "preview", "local"],
+      "rollout": 100
+    },
+    "chaos_health_fail": {
+      "type": "ops",
+      "description": "장애 주입 — 켜지면 /health 가 503 (Canary 자동 롤백 검증 전용, 평소 꺼 둠)",
+      "owner": "hwsseo",
+      "enabled": false,
+      "envs": ["production", "preview", "local"],
+      "rollout": 100
+    }
+  }
+}
