@@ -1,0 +1,29 @@
+{
+  "flag": "self_care_tips",
+  "started_at": "2026-12-13 06:08:38",
+  "stages": [
+    {
+      "stage": 1,
+      "version": 8,
+      "chaos": false,
+      "proceed": false,
+      "reasons": [
+        "설정 반영 시간 초과",
+        "표본 부족: 0 < 6",
+        "오류율 초과: 100% > 20%"
+      ],
+      "metrics": {
+        "samples": 0,
+        "errors": 0,
+        "error_rate": 1.0,
+        "p95_ms": 0
+      },
+      "at": "2026-12-13 06:12:47"
+    }
+  ],
+  "result": "rolled_back",
+  "final_rollout": 0.0,
+  "recovered": true,
+  "rollback_version": 9,
+  "finished_at": "2026-12-13 06:14:59"
+}

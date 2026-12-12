@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated_at": "2026-12-13T06:07:09+09:00",
+  "version": 9,
+  "updated_at": "2026-12-13T06:12:47+09:00",
   "flags": {
     "crisis_ui_v2": {
       "type": "experiment",
@@ -36,7 +36,7 @@
         "preview",
         "local"
       ],
-      "rollout": 100
+      "rollout": 0.0
     },
     "daily_checkin": {
       "type": "permission",
