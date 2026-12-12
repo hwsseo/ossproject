@@ -1,0 +1,115 @@
+# ─────────────────────────────────────────────────────────────
+# 🌐 프런트엔드(웹 데모) 자동 배포 + PR 프리뷰 — GitHub Pages
+#
+#  main push   → 프로덕션 배포:  https://hwsseo.github.io/ossproject/
+#  PR 열림/갱신 → 프리뷰 배포:    https://hwsseo.github.io/ossproject/pr-preview/pr-<번호>/
+#                 (PR 에 프리뷰 주소 댓글 자동 작성)
+#  PR 닫힘     → 프리뷰 자동 삭제
+#
+#  배포 방식: 빌드 결과를 gh-pages 브랜치에 커밋 (프로덕션=루트, 프리뷰=pr-preview/)
+#  사전 설정: Settings → Pages → Source: "Deploy from a branch" → gh-pages / (root)
+#  API 주소 : 저장소 변수(Settings → Variables → Actions) MAEUMI_API_URL
+# ─────────────────────────────────────────────────────────────
+name: Web Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "scripts/build_web.sh", ".github/workflows/web-pages.yml"]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+    paths: ["web/**", "scripts/build_web.sh", ".github/workflows/web-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write        # gh-pages 브랜치에 커밋
+  pull-requests: write   # 프리뷰 주소 댓글
+
+# gh-pages 브랜치에 동시에 두 번 push 하지 않도록 한 줄로 세운다
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://hwsseo.github.io/ossproject
+
+jobs:
+  production:
+    name: 🚀 Production 배포
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: web-production
+      url: ${{ env.SITE_URL }}/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 빌드
+        env:
+          MAEUMI_API_URL: ${{ vars.MAEUMI_API_URL }}
+        run: bash scripts/build_web.sh dist production
+
+      - name: gh-pages 브랜치에 배포 (프리뷰 폴더는 보존)
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist
+          clean-exclude: pr-preview/
+          force: false
+          commit-message: "deploy(web): production ${{ github.sha }}"
+
+      - name: 배포 확인 (새 커밋이 실제로 서비스되는지)
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "$SITE_URL/config.js?nocache=$RANDOM" | grep -q "${GITHUB_SHA}"; then
+              echo "✅ $SITE_URL 에서 커밋 ${GITHUB_SHA::7} 확인"
+              {
+                echo "## 🌐 웹 프로덕션 배포 완료"
+                echo "- 주소: $SITE_URL/"
+                echo "- 커밋: \`${GITHUB_SHA::7}\`"
+                echo "- API: ${{ vars.MAEUMI_API_URL || '(미설정 — 오프라인 모드)' }}"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "[$i/30] Pages 반영 대기 중..."; sleep 10
+          done
+          echo "::error::5분 안에 Pages 에 반영되지 않았습니다. Settings → Pages 소스가 gh-pages 인지 확인하세요."
+          exit 1
+
+  preview:
+    name: 🔍 PR 프리뷰
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 빌드 (preview)
+        if: github.event.action != 'closed'
+        env:
+          MAEUMI_API_URL: ${{ vars.MAEUMI_API_URL }}
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/build_web.sh dist preview ${{ github.event.number }}
+
+      - name: 프리뷰 배포 / 정리
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto   # opened·synchronize → 배포, closed → 삭제 + 댓글 갱신
+
+      - name: 프리뷰 확인
+        if: github.event.action != 'closed'
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          URL="$SITE_URL/pr-preview/pr-${{ github.event.number }}/"
+          for i in $(seq 1 30); do
+            if curl -fsS "${URL}config.js?nocache=$RANDOM" | grep -q "$HEAD_SHA"; then
+              echo "✅ 프리뷰 반영 확인: $URL"
+              echo "## 🔍 PR 프리뷰: $URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "[$i/30] 프리뷰 반영 대기 중..."; sleep 10
+          done
+          echo "::warning::프리뷰가 5분 안에 반영되지 않았습니다 ($URL)"

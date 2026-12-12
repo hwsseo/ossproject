@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마으미 · AI 마음 돌봄</title>
+  <meta name="description" content="마으미(Maeumi) — 하루의 마음을 털어놓고, 위험 신호가 보이면 도움 기관을 먼저 안내하는 마음 돌봄 서비스 웹 데모">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="env-banner" class="env-banner" hidden></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI 마음 돌봄 &amp; 감정 기록</p>
+      <h1>오늘의 마음,<br>마으미에게 털어놓아요</h1>
+      <p class="lead">하루의 마음을 대화로 정리하고, 힘든 신호가 보이면 일반 답변보다 <strong>도움 기관 안내를 먼저</strong> 보여 줍니다.</p>
+      <a class="btn" href="#try">위기 감지 체험하기</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="features" aria-label="핵심 기능">
+      <article class="card">
+        <h2>🗣️ 마음 대화</h2>
+        <p>오늘 있었던 일을 편하게 이야기하면 공감하는 답을 돌려줍니다.</p>
+      </article>
+      <article class="card">
+        <h2>📊 감정 기록</h2>
+        <p>감정 변화와 자주 나온 고민을 주간 리포트로 돌아봅니다.</p>
+      </article>
+      <article class="card">
+        <h2>🆘 위기 신호 감지</h2>
+        <p>위험 표현이 보이면 109 · 1577-0199 안내를 가장 먼저 보여 줍니다.</p>
+      </article>
+    </section>
+
+    <section id="try" class="panel" aria-labelledby="try-title">
+      <h2 id="try-title">위기 신호 감지 체험</h2>
+      <p class="muted">아래에 문장을 입력하면 마으미 서버의 <code>/safety/check</code> API가 판단합니다. 입력 내용은 저장되지 않아요.</p>
+      <form id="check-form">
+        <label for="message" class="sr-only">메시지</label>
+        <textarea id="message" rows="3" maxlength="500" placeholder="예: 오늘 시험 끝나서 기분 좋아!" required></textarea>
+        <div class="row">
+          <div class="samples">
+            <button type="button" class="chip" data-sample="오늘 시험 끝나서 기분 좋아!">일반 문장</button>
+            <button type="button" class="chip" data-sample="요즘 너무 힘들어서 죽고 싶어">위기 문장</button>
+          </div>
+          <button type="submit" class="btn" id="check-btn">판단하기</button>
+        </div>
+      </form>
+      <div id="result" class="result" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="panel" aria-labelledby="status-title">
+      <div class="status-head">
+        <h2 id="status-title">서버 상태</h2>
+        <button type="button" class="chip" id="refresh-status">새로고침</button>
+      </div>
+      <dl class="status-grid">
+        <div><dt>상태</dt><dd id="st-state"><span class="dot dot-wait"></span>확인 중…</dd></div>
+        <div><dt>응답 시간</dt><dd id="st-latency">-</dd></div>
+        <div><dt>서버 커밋</dt><dd id="st-commit">-</dd></div>
+        <div><dt>가동 시간</dt><dd id="st-uptime">-</dd></div>
+      </dl>
+      <p class="muted small" id="st-note">무료 클라우드라 한동안 요청이 없으면 서버가 잠들어요. 첫 요청은 최대 1분 걸릴 수 있어요.</p>
+    </section>
+
+    <aside class="help" aria-label="도움 기관">
+      <strong>지금 힘들다면 혼자 견디지 마세요.</strong>
+      자살예방상담전화 <a href="tel:109">109</a> · 정신건강위기상담 <a href="tel:1577-0199">1577-0199</a> (24시간)
+    </aside>
+  </main>
+
+  <footer class="wrap footer">
+    <span id="build-info">build: -</span>
+    · <a href="https://github.com/hwsseo/ossproject">GitHub</a>
+    · MIT © 2026 Seohyeon Hwang
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

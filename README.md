@@ -7,6 +7,8 @@
 [![Wiki](https://img.shields.io/badge/docs-Wiki-blue.svg)](https://github.com/hwsseo/ossproject/wiki)
 [![Docker Image](https://github.com/hwsseo/ossproject/actions/workflows/docker.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/docker.yml)
 [![npm Publish](https://github.com/hwsseo/ossproject/actions/workflows/npm-publish.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/npm-publish.yml)
+[![Web Pages](https://github.com/hwsseo/ossproject/actions/workflows/web-pages.yml/badge.svg)](https://hwsseo.github.io/ossproject/)
+[![Uptime](https://github.com/hwsseo/ossproject/actions/workflows/uptime-monitor.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/uptime-monitor.yml)
 [![Security Scan](https://github.com/hwsseo/ossproject/actions/workflows/security-scan.yml/badge.svg)](https://github.com/hwsseo/ossproject/actions/workflows/security-scan.yml)
 
 ## ✨ 핵심 기능
@@ -15,6 +17,11 @@
 | 🗣️ AI 마음 대화 | Gemini Flash 기반 공감 대화, 실패 시 기본 응답으로 자동 대체 |
 | 📊 감정 기록 & 주간 리포트 | 감정 분포·변화 그래프, 고민 키워드, 한 줄 회고 |
 | 🆘 위기 신호 감지 | 위험 표현 감지 시 109·1577-0199 등 도움 기관 안내를 우선 표시 |
+
+## 🌐 라이브
+- **웹 데모**: https://hwsseo.github.io/ossproject/ (PR마다 `pr-preview/pr-<번호>/` 프리뷰 자동 생성)
+- **API**: Render 컨테이너 — 주소·상태는 웹 데모의 "서버 상태" 카드에서 확인
+- 배포 구조·롤백·모니터링: [docs/deployment-strategy.md](docs/deployment-strategy.md)
 
 ## 🧰 기술 스택
 Flutter · FastAPI · SQLite · Google Gemini API · GitHub Actions · Docker
@@ -42,13 +49,15 @@ npm install @hwsseo/maeumi-safety   # .npmrc 설정은 packages/maeumi-safety/RE
 
 ## 📁 프로젝트 구조
 ```
+web/        웹 데모 프런트엔드 (GitHub Pages)
 server/     FastAPI 서버 (main.py: API 진입점, safety/: 위기 감지)
 packages/   npm 패키지 (maeumi-safety: 위기 감지 JS 버전)
 tests/      pytest 테스트
 scripts/    지표 수집 · 보안 리포트 · Docker 스모크 테스트 스크립트
 reports/    자동 생성 주간 보고서 · 보안 스캔 리포트
 .github/    워크플로우 · Dependabot · 이슈/PR 템플릿
-Dockerfile  API 서버 이미지 (GHCR 배포)
+Dockerfile  API 서버 이미지 (GHCR → Render 배포)
+render.yaml Render Blueprint (인프라 정의)
 ```
 
 ## 🤝 기여하기
