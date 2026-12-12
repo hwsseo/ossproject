@@ -63,7 +63,8 @@ def test_simulation_is_deterministic_and_uses_real_assignment(tmp_path):
     a = sim.simulate(200, 7, date(2026, 11, 30), 3, 0.3)
     b = sim.simulate(200, 7, date(2026, 11, 30), 3, 0.3)
     assert a == b and a
-    flag = json.loads((ROOT / "config" / "flags.json").read_text())["flags"]["crisis_ui_v2"]
+    flags = json.loads((ROOT / "config" / "flags.json").read_text(encoding="utf-8"))
+    flag = flags["flags"]["crisis_ui_v2"]
     for e in a:
         if e["variant"]:
             expected = assign("crisis_ui_v2", flag, Context(user_id=e["user_id"])).variant
@@ -77,4 +78,4 @@ def test_collect_merge_dedupes_by_kst_day(tmp_path):
     e2 = {**e1, "ts": "2026-12-12T14:00:00+00:00"}
     assert col.merge([e1, e2], tmp_path) == {"2026-12-13": 1, "2026-12-12": 1}
     assert col.merge([e1], tmp_path) == {"2026-12-13": 0}  # 다시 받아도 중복 저장 안 함
-    assert len((tmp_path / "2026-12-13.jsonl").read_text().splitlines()) == 1
+    assert len((tmp_path / "2026-12-13.jsonl").read_text(encoding="utf-8").splitlines()) == 1
