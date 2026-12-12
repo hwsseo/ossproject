@@ -1,6 +1,6 @@
 # 📊 DORA 주간 보고서 — 2026년 50주차
 
-> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-13 04:14 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
+> 기간: 2026-12-07 ~ 2026-12-13 · 생성: 2026-12-13 04:21 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
 
 ![DORA dashboard](../metrics/dora-dashboard.png)
 
@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **4.3회 / 주** | 🔵 High | ▲ 0.1회 (개선) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **10 min** (중앙값) | 🟢 Elite | 변화 없음 |
+| 🚀 배포 빈도 (Deployment Frequency) | **4.6회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **8 min** (중앙값) | 🟢 Elite | ▼ 0.0h (개선) |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **17회** (성공 17 · 실패 0), 복구 0회
+- 전체 배포 **18회** (성공 18 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [25](https://github.com/hwsseo/ossproject/actions/runs/49015559533) | 12-13 04:21 | ✅ 성공 | `125c698` fix(web): PR 프리뷰에 PR head 커밋이 표시되도록 BUILD_COMMIT 변수 사용 | 4 min |
 | [24](https://github.com/hwsseo/ossproject/actions/runs/49014827602) | 12-13 04:14 | ✅ 성공 | `469a855` feat(web): 마으미 웹 데모와 GitHub Pages 자동 배포·PR 프리뷰 추가 | 11.7 h |
 | [23](https://github.com/hwsseo/ossproject/actions/runs/48862747309) | 12-12 04:52 | ✅ 성공 | `815a824` feat(deploy): Render 컨테이너 배포 자동화와 헬스체크·모니터링 추가 | 14 min |
 | [22](https://github.com/hwsseo/ossproject/actions/runs/48857750610) | 12-12 04:24 | ✅ 성공 | `39aa134` docs: add week9 screenshots (패키지 배포·Docker·Dependabot·보안 스캔) | 44 min |
