@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T07:52:56+00:00",
+  "generated_at": "2026-12-12T20:42:51+00:00",
   "cycle_time_hours_median": 0.0,
-  "cycle_time_hours_mean": 0.0,
+  "cycle_time_hours_mean": 0.01,
   "current_sprint": 5,
-  "current_sprint_points": 0,
+  "current_sprint_points": 1,
   "avg_velocity": 2.5,
   "velocity": [
     {
@@ -42,8 +42,8 @@
       "sprint": 5,
       "start": "2026-12-07",
       "end": "2026-12-20",
-      "points": 0,
-      "issues": 0,
+      "points": 1,
+      "issues": 1,
       "in_progress": true
     }
   ],
@@ -57,7 +57,7 @@
       "progress_pct": 29.4,
       "remaining_points": 24,
       "ideal_remaining_today": null,
-      "days_left": -22,
+      "days_left": -28,
       "actual": [
         {
           "date": "2026-10-15",
@@ -327,8 +327,8 @@
       "done_points": 0,
       "progress_pct": 0.0,
       "remaining_points": 21,
-      "ideal_remaining_today": 2.14,
-      "days_left": 6,
+      "ideal_remaining_today": 0.0,
+      "days_left": 0,
       "actual": [
         {
           "date": "2026-10-15",
@@ -544,6 +544,30 @@
         },
         {
           "date": "2026-12-07",
+          "remaining": 21
+        },
+        {
+          "date": "2026-12-08",
+          "remaining": 21
+        },
+        {
+          "date": "2026-12-09",
+          "remaining": 21
+        },
+        {
+          "date": "2026-12-10",
+          "remaining": 21
+        },
+        {
+          "date": "2026-12-11",
+          "remaining": 21
+        },
+        {
+          "date": "2026-12-12",
+          "remaining": 21
+        },
+        {
+          "date": "2026-12-13",
           "remaining": 21
         }
       ],
@@ -792,13 +816,85 @@
     }
   ],
   "counts": {
-    "issues": 17,
-    "closed": 3,
-    "open": 14,
-    "points_total": 55,
-    "points_done": 10
+    "issues": 25,
+    "closed": 4,
+    "open": 21,
+    "points_total": 63,
+    "points_done": 11
   },
   "issues": [
+    {
+      "number": 36,
+      "title": "[실험 백로그 E6] 상황별 기관 추천 (산후·간병·청년)",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:21+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 35,
+      "title": "[실험 백로그 E5] 큰 글씨·음성 안내 접근성 모드",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:20+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 34,
+      "title": "[실험 백로그 E4] 위기 강도별 화면 + 오탐 신고",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:20+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 33,
+      "title": "[실험 백로그 E2] '익명·무료·24시간' 안내 문구 A/B",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:19+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 32,
+      "title": "[실험 백로그 E1] 문자 상담 버튼 A/B",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:18+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 31,
+      "title": "[실험 백로그 E3] 간접 위기 표현 감지 보강",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:18+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 30,
+      "title": "[실험 #1] crisis_ui_v2 — 공감 문구 + 109 전화 버튼 A/B (2주)",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-12T20:42:17+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
+    {
+      "number": 26,
+      "title": "🔐 보안 스캔: 취약점 6건 발견 (최고 critical)",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-11T18:07:10+00:00",
+      "closed": "2026-12-11T18:09:30+00:00",
+      "cycle_hours": 0.04
+    },
     {
       "number": 17,
       "title": "[Security] Dependabot · CodeQL 의존성 보안 점검",
