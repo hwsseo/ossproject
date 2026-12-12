@@ -1,0 +1,55 @@
+{
+  "flag": "self_care_tips",
+  "started_at": "2026-12-13 06:15:35",
+  "stages": [
+    {
+      "stage": 1,
+      "version": 11,
+      "chaos": false,
+      "proceed": true,
+      "reasons": [],
+      "metrics": {
+        "samples": 8,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 741
+      },
+      "at": "2026-12-13 06:16:34"
+    },
+    {
+      "stage": 10,
+      "version": 12,
+      "chaos": false,
+      "proceed": true,
+      "reasons": [],
+      "metrics": {
+        "samples": 8,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 753
+      },
+      "at": "2026-12-13 06:17:44"
+    },
+    {
+      "stage": 50,
+      "version": 13,
+      "chaos": true,
+      "proceed": false,
+      "reasons": [
+        "오류율 초과: 100% > 20%"
+      ],
+      "metrics": {
+        "samples": 8,
+        "errors": 8,
+        "error_rate": 1.0,
+        "p95_ms": 0
+      },
+      "at": "2026-12-13 06:18:44"
+    }
+  ],
+  "result": "rolled_back",
+  "final_rollout": 10,
+  "recovered": true,
+  "rollback_version": 14,
+  "finished_at": "2026-12-13 06:19:43"
+}
