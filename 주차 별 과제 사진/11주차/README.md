@@ -26,6 +26,16 @@
 | 롤아웃 기록 | [experiments/rollout-log.md](../../experiments/rollout-log.md) (워크플로우가 자동 추가) · 로컬 재현 로그 [성공](canary-local-success.log) / [롤백](canary-local-rollback.log) |
 | 테스트 | [tests/features/](../../tests/features/) · [tests/test_api_features.py](../../tests/test_api_features.py) |
 
+## ☁️ 운영 환경 Canary 실행 (GitHub Actions → GitHub Pages `flags.json` → Render 서버)
+
+| 실행 | 결과 | 링크 |
+|---|---|---|
+| 정상 롤아웃 | ✅ 1% → 10% → 50% → 100% 모든 단계 헬스 게이트 통과 (p95 285~770ms) | [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/49026020862) |
+| 50% 단계 장애 주입 | ❌ 503 · 오류율 100% → 게이트 실패 → **10%로 자동 롤백** → 정상 복구 · 사고 이슈 자동 생성 | [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/49027189615) · [rollout-incident 이슈](https://github.com/hwsseo/ossproject/issues?q=label%3Arollout-incident) |
+| (참고) 첫 장애 주입 시도 | 1% 단계에서 Pages 반영이 240초를 넘어 게이트 실패 → 0%로 롤백. 의도한 시나리오는 아니었지만 "반영 지연도 실패로 보고 되돌린다"는 안전장치가 동작한 사례 | [실행 로그](https://github.com/hwsseo/ossproject/actions/runs/49026488396) |
+
+전체 기록: [experiments/rollout-log.md](../../experiments/rollout-log.md)
+
 ## 플래그 평가 순서
 
 ```
@@ -47,4 +57,4 @@ QA는 `?as=qa-control` / `?as=qa-treatment` 로 변형을 고정해 확인할 �
 | [7.png](7.png) | Canary 1→10→50→100% 단계마다 서버 반영 확인 + 헬스 게이트 통과 |
 | [8.png](8.png) | 50% 단계 장애 주입 → 오류율 100% → 게이트 실패 → 10%로 자동 롤백, 정상 복구 |
 
-> 사진 3~8은 서버를 로컬에서 실행해 찍었습니다. 사진 7·8의 Canary 는 운영과 같은 구조(서버가 HTTP 로 `flags.json` 을 TTL 2초로 다시 읽음)를 로컬에 재현한 것이고, 운영(GitHub Actions + Render) 실행 기록은 [rollout-log.md](../../experiments/rollout-log.md) 에 쌓입니다.
+> 사진 3~8은 서버를 로컬에서 실행해 찍었습니다. 사진 7·8의 Canary 는 같은 구조를 로컬에 재현한 것이고, 운영 실행은 위 '운영 환경 Canary 실행' 표에 있습니다.
