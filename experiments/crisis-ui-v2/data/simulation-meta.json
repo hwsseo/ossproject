@@ -1,0 +1,10 @@
+{
+  "users": 3000,
+  "seed": 20261130,
+  "start": "2026-11-30",
+  "days": 14,
+  "novelty_decay": 0.3,
+  "events": 34808,
+  "generated_by": "scripts/simulate_ab.py",
+  "real_users": false
+}

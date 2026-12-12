@@ -11,6 +11,8 @@ ARG GIT_SHA=local
 ENV APP_VERSION=${APP_VERSION} \
     GIT_SHA=${GIT_SHA} \
     PORT=8000 \
+    MAEUMI_ENV=production \
+    FLAGS_URL=https://hwsseo.github.io/ossproject/flags.json \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -27,6 +29,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY server ./server
+COPY config ./config
 
 # root 가 아닌 사용자로 실행 (보안)
 RUN useradd --create-home --uid 10001 appuser
