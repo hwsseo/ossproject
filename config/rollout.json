@@ -1,0 +1,14 @@
+{
+  "description": "Canary 롤아웃 계획 — .github/workflows/canary-rollout.yml 이 읽는다",
+  "flag": "self_care_tips",
+  "stages": [1, 10, 50, 100],
+  "samples_per_stage": 8,
+  "sample_interval_seconds": 3,
+  "propagation_timeout_seconds": 240,
+  "gate": {
+    "min_samples": 6,
+    "max_error_rate": 0.2,
+    "max_p95_ms": 3000
+  },
+  "rollback": "게이트 실패 시 직전 정상 단계 비율로 되돌리고 장애 주입 플래그를 끈다"
+}

@@ -1,0 +1,70 @@
+// @ts-check
+/**
+ * E2E 시나리오: "위기 문장을 입력한 treatment 사용자가 큰 전화 버튼을 누른다"
+ *   1) 서버가 treatment 로 할당하는 새 사용자로 접속 (?as=<id>) → /flags 에서 treatment 를 받는다
+ *   2) 위기 문장 판정 → 새 위기 화면(큰 '지금 109에 전화하기' 버튼)이 보인다
+ *   3) 버튼 클릭 → 서버 실험 요약에 treatment 노출 1·전환 1 이 집계된다
+ * 매 실행마다 새 익명 사용자를 만들어(서버가 treatment 로 할당하는 ID) 지표 증가를 정확히 확인한다.
+ * 실패하면 스크린샷이 test-results/ 에 저장되고 CI 가 아티팩트로 올린다.
+ * E2E_FORCE_FAIL=1 이면 마지막에 일부러 실패해 아티팩트 저장을 검증한다.
+ */
+const { test, expect } = require('@playwright/test');
+
+const API = process.env.E2E_API_URL || 'http://127.0.0.1:8000';
+
+/** 서버 할당 결과가 원하는 변형인 새 사용자 ID 를 찾는다 (할당은 결정적이라 재현 가능) */
+async function userWithVariant(request, variant) {
+  for (let i = 0; i < 50; i += 1) {
+    const id = `e2e-${Date.now().toString(36)}-${i}`;
+    const snap = await (await request.get(`${API}/flags?user_id=${id}`)).json();
+    if (snap.experiments.crisis_ui_v2 === variant) return id;
+  }
+  throw new Error(`${variant} 사용자를 찾지 못함`);
+}
+
+test('treatment 사용자: 위기 판정 → 전화 버튼 → 실험 지표 집계', async ({ page, request }) => {
+  const user = await userWithVariant(request, 'treatment');
+  const before = await (await request.get(`${API}/experiments/crisis_ui_v2/summary`)).json();
+  const beforeT = before.variants.treatment || { exposed: 0, converted: 0 };
+
+  await page.goto(`/?as=${user}`);
+  await expect(page.locator('#flag-info')).toContainText('treatment');
+  await expect(page.locator('#st-state')).toContainText('정상');
+
+  // tel: 링크가 실제 전화 앱을 열지 않게 기본 동작만 막는다 (클릭 이벤트 추적은 그대로)
+  await page.evaluate(() => {
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a[href^="tel:"]')) e.preventDefault();
+    }, true);
+  });
+
+  await page.getByRole('button', { name: '위기 문장' }).click();
+  await page.getByRole('button', { name: '판단하기' }).click();
+
+  const call = page.locator('.btn-call');
+  await expect(call).toBeVisible();
+  await expect(call).toHaveText(/지금 109에 전화하기/);
+  await expect(page.locator('#result')).toContainText('혼자 견디지 않아도 괜찮아요');
+  await call.click();
+
+  await expect
+    .poll(async () => {
+      const s = await (await request.get(`${API}/experiments/crisis_ui_v2/summary`)).json();
+      return s.variants.treatment || { exposed: 0, converted: 0 };
+    }, { timeout: 10_000 })
+    .toMatchObject({ exposed: beforeT.exposed + 1, converted: beforeT.converted + 1 });
+
+  if (process.env.E2E_FORCE_FAIL === '1') {
+    // 아티팩트(스크린샷) 저장 검증용 의도적 실패
+    await expect(page.locator('#this-element-does-not-exist'), '의도된 실패: 스크린샷 아티팩트 검증').toBeVisible({ timeout: 2000 });
+  }
+});
+
+test('control 사용자: 기존 위기 화면 (전화 큰 버튼 없음)', async ({ page }) => {
+  await page.goto('/?as=qa-control');
+  await expect(page.locator('#flag-info')).toContainText('control');
+  await page.getByRole('button', { name: '위기 문장' }).click();
+  await page.getByRole('button', { name: '판단하기' }).click();
+  await expect(page.locator('#result')).toContainText('도움이 필요할 수 있는 표현');
+  await expect(page.locator('.btn-call')).toHaveCount(0);
+});

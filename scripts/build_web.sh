@@ -16,6 +16,9 @@ API="${MAEUMI_API_URL:-}"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp web/index.html web/style.css web/app.js "$OUT/"
+mkdir -p "$OUT/js" && cp web/js/*.js "$OUT/js/"
+# 브라우저가 서버 없이도 같은 규칙으로 플래그를 계산할 수 있게 설정 파일도 함께 배포
+cp config/flags.json "$OUT/flags.json"
 
 cat > "$OUT/config.js" <<EOF
 window.MAEUMI_CONFIG = {
@@ -28,7 +31,7 @@ window.MAEUMI_CONFIG = {
 EOF
 
 # 최소 검사: 필요한 파일이 모두 있는지
-for f in index.html style.css app.js config.js; do
+for f in index.html style.css app.js config.js flags.json js/flags.js js/identity.js js/tracker.js js/crisis.js; do
   test -s "$OUT/$f" || { echo "❌ $f 없음"; exit 1; }
 done
 echo "✅ 웹 빌드 완료 → $OUT (env=$ENV_NAME, api=${API:-없음}, commit=${COMMIT:0:7})"
