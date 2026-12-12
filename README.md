@@ -20,7 +20,7 @@
 
 ## 🌐 라이브
 - **웹 데모**: https://hwsseo.github.io/ossproject/ (PR마다 `pr-preview/pr-<번호>/` 프리뷰 자동 생성)
-- **API**: Render 컨테이너 — 주소·상태는 웹 데모의 "서버 상태" 카드에서 확인
+- **API**: https://maeumi-api.onrender.com/docs (Render 컨테이너, 헬스체크 `/health`)
 - 배포 구조·롤백·모니터링: [docs/deployment-strategy.md](docs/deployment-strategy.md)
 
 ## 🧰 기술 스택
