@@ -35,7 +35,7 @@
     ]
   },
   "devDependencies": {
-    "@playwright/test": "1.63",
+    "@playwright/test": "1.65",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0"
   }
