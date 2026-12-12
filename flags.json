@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "updated_at": "2026-12-13T06:16:34+09:00",
+  "version": 13,
+  "updated_at": "2026-12-13T06:17:44+09:00",
   "flags": {
     "crisis_ui_v2": {
       "type": "experiment",
@@ -36,7 +36,7 @@
         "preview",
         "local"
       ],
-      "rollout": 10
+      "rollout": 50
     },
     "daily_checkin": {
       "type": "permission",
@@ -73,7 +73,7 @@
       "type": "ops",
       "description": "장애 주입 — 켜지면 /health 가 503 (Canary 자동 롤백 검증 전용, 평소 꺼 둠)",
       "owner": "hwsseo",
-      "enabled": false,
+      "enabled": true,
       "envs": [
         "production",
         "preview",
