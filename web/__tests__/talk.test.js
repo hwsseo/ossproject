@@ -42,14 +42,23 @@ describe('화면', () => {
   const page = () => loadPage({ apiBase: '', env: 'local', talkDelayMs: 0 }, jest.fn());
   beforeEach(() => window.history.replaceState(null, '', '/'));
 
-  test('처음엔 마음 대화 탭 + 인사말, 위기 체험은 탭 밖에서 항상 보인다', () => {
+  test('처음엔 마음 대화 탭 + 인사말, 다른 탭은 숨김', () => {
     page();
     expect($('talk').hidden).toBe(false);
     expect($('diary').hidden).toBe(true);
+    expect($('try').hidden).toBe(true);
     expect($('main-tab-talk').getAttribute('aria-selected')).toBe('true');
     expect($('talk-log').textContent).toContain(Talk.GREETING);
+    expect(document.querySelectorAll('[role="tab"][data-main-tab]')).toHaveLength(3);
+  });
+
+  test('위기 신호 감지 탭', () => {
+    page();
+    $('main-tab-try').click();
     expect($('try').hidden).toBe(false);
-    expect(document.querySelector('[data-main-tab="try"]')).toBeNull();
+    expect($('talk').hidden).toBe(true);
+    expect($('diary').hidden).toBe(true);
+    expect(window.location.hash).toBe('#try');
   });
 
   test('탭 클릭 · 방향키 · 주소(#diary) 로 전환', () => {
@@ -60,8 +69,12 @@ describe('화면', () => {
     expect(window.location.hash).toBe('#diary');
     expect($('main-tab-talk').tabIndex).toBe(-1);
     $('main-tab-diary').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
-    expect($('talk').hidden).toBe(false);
+    expect($('try').hidden).toBe(false);
+    $('main-tab-try').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect($('talk').hidden).toBe(false); // 끝에서 처음으로
     $('main-tab-talk').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    expect($('try').hidden).toBe(false); // 처음에서 끝으로
+    $('main-tab-try').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
     expect($('diary').hidden).toBe(false);
     $('main-tab-diary').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     expect($('diary').hidden).toBe(false);

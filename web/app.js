@@ -194,8 +194,8 @@
     });
   });
 
-  // ── 메인 탭: 마음 대화 / 그림일기·글 일기 ───────────────────────────────
-  var TABS = ['talk', 'diary'];
+  // ── 메인 탭: 마음 대화 / 그림일기·글 일기 / 위기 신호 감지 ───────────────────
+  var TABS = ['talk', 'diary', 'try'];
   function showTab(name, scroll) {
     if (TABS.indexOf(name) === -1) return;
     TABS.forEach(function (t) {

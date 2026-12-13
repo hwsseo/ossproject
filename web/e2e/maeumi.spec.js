@@ -38,6 +38,7 @@ test('treatment 사용자: 위기 판정 → 전화 버튼 → 실험 지표 집
     }, true);
   });
 
+  await page.getByRole('tab', { name: '위기 신호 감지' }).click(); // 위기 체험은 세 번째 탭 안에 있다
   await page.getByRole('button', { name: '위기 문장' }).click();
   await page.getByRole('button', { name: '판단하기' }).click();
 
@@ -63,6 +64,7 @@ test('treatment 사용자: 위기 판정 → 전화 버튼 → 실험 지표 집
 test('control 사용자: 기존 위기 화면 (전화 큰 버튼 없음)', async ({ page }) => {
   await page.goto('/?as=qa-control');
   await expect(page.locator('#flag-info')).toContainText('control');
+  await page.getByRole('tab', { name: '위기 신호 감지' }).click(); // 위기 체험은 세 번째 탭 안에 있다
   await page.getByRole('button', { name: '위기 문장' }).click();
   await page.getByRole('button', { name: '판단하기' }).click();
   await expect(page.locator('#result')).toContainText('도움이 필요할 수 있는 표현');

@@ -130,6 +130,7 @@ describe('화면 연결', () => {
     page();
     expect($('diary-locked').hidden).toBe(false);
     expect($('diary-app').hidden).toBe(true);
+    $('main-tab-try').click();
     expect($('try').hidden).toBe(false);
     expect($('login-open').hidden).toBe(false);
   });
