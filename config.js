@@ -2,6 +2,6 @@ window.MAEUMI_CONFIG = {
   apiBase: "https://maeumi-api.onrender.com",
   env: "production",
   pr: "",
-  commit: "0fca776f65cdc30261c7d8bbf147d6ad12797178",
-  builtAt: "2026-12-13T18:19:46Z"
+  commit: "557ccc0dc2ace277a38392fc4bcc4dd4386f9208",
+  builtAt: "2026-12-13T18:24:57Z"
 };
