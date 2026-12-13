@@ -1,5 +1,6 @@
 /* 마으미 웹 데모 — 화면 조립
- * 기능 모듈: js/flags.js(플래그·A/B), js/identity.js(익명 ID), js/tracker.js(이벤트), js/crisis.js(판정 화면)
+ * 기능 모듈: js/flags.js(플래그·A/B), js/identity.js(익명 ID), js/tracker.js(이벤트), js/crisis.js(판정 화면),
+ *           js/character.js(감정별 캐릭터 표정)
  * 설정: 배포 시 생성되는 config.js(window.MAEUMI_CONFIG)
  */
 (function () {
@@ -9,6 +10,7 @@
   var Identity = window.MaeumiIdentity;
   var Tracker = window.MaeumiTracker;
   var Crisis = window.MaeumiCrisis;
+  var Character = window.MaeumiCharacter;
 
   var cfg = window.MAEUMI_CONFIG || {};
   var API = (cfg.apiBase || '').replace(/\/+$/, '');
@@ -141,6 +143,7 @@
       var mood = btn.getAttribute('data-mood');
       tracker.track('checkin_submit', { props: { mood: mood } });
       $('checkin-msg').textContent = '기록했어요. 오늘 마음은 "' + btn.textContent.trim() + '"이네요.';
+      Character.set($('checkin-mascot'), Character.forMood(mood));
     });
   });
 
@@ -149,7 +152,7 @@
     btn.addEventListener('click', function () { $('message').value = btn.getAttribute('data-sample'); });
   });
 
-  function render(result, source) {
+  function render(result, source, message) {
     var variant = state.variant;
     var exp = variant ? { experiment: EXPERIMENT, variant: variant } : {};
     Crisis.renderResult($('result'), result, source, {
@@ -158,6 +161,7 @@
         tracker.track('help_click', Object.assign({ props: { number: number } }, exp));
       }
     });
+    Character.set($('try-mascot'), Character.forResult(result, message));
     tracker.track('check_submit', { props: { crisis: !!result.is_crisis } });
     if (result.is_crisis && variant) tracker.exposureOnce(EXPERIMENT, variant);
     if (!result.is_crisis && state.flags.self_care_tips) showTips($('result'));
@@ -170,17 +174,18 @@
     var btn = $('check-btn');
     btn.disabled = true;
     btn.textContent = '판단 중…';
+    Character.set($('try-mascot'), 'thinking');
     var done = function () { btn.disabled = false; btn.textContent = '판단하기'; };
 
     flagsReady.then(function () {
-      if (!API) { render(Crisis.detectOffline(message), '브라우저(오프라인 모드)'); done(); return; }
+      if (!API) { render(Crisis.detectOffline(message), '브라우저(오프라인 모드)', message); done(); return; }
       fetchJSON(API + '/safety/check', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: message })
       }, 70000)
-        .then(function (r) { render(r.body, '마으미 서버 (' + r.ms + ' ms)'); })
-        .catch(function () { render(Crisis.detectOffline(message), '서버 응답이 없어 브라우저에서 판단'); })
+        .then(function (r) { render(r.body, '마으미 서버 (' + r.ms + ' ms)', message); })
+        .catch(function () { render(Crisis.detectOffline(message), '서버 응답이 없어 브라우저에서 판단', message); })
         .finally(done);
     });
   });

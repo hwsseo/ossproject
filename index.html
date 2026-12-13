@@ -15,11 +15,14 @@
   <div id="maint-banner" class="maint-banner" hidden>🔧 지금 서비스 점검 중이에요. 일부 기능이 느릴 수 있어요. 급한 도움은 109로 연락하세요.</div>
 
   <header class="hero">
-    <div class="wrap">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
       <p class="eyebrow">AI 마음 돌봄 &amp; 감정 기록</p>
       <h1>오늘의 마음,<br>마으미에게 털어놓아요</h1>
       <p class="lead">하루의 마음을 대화로 정리하고, 힘든 신호가 보이면 일반 답변보다 <strong>도움 기관 안내를 먼저</strong> 보여 줍니다.</p>
       <a class="btn" href="#try">위기 감지 체험하기</a>
+      </div>
+      <img class="hero-mascot" src="assets/character/happy.png" alt="반갑게 인사하는 마으미 캐릭터" width="220" height="220">
     </div>
   </header>
 
@@ -42,6 +45,10 @@
     <section id="checkin" class="panel" aria-labelledby="checkin-title" hidden>
       <h2 id="checkin-title">오늘의 마음 체크인 <span class="badge">베타</span></h2>
       <p class="muted">지금 마음에 가장 가까운 걸 골라 주세요.</p>
+      <figure class="mascot" id="checkin-mascot" data-emotion="idle">
+        <img src="assets/character/curious.png" alt="궁금해하는 마으미" width="88" height="88">
+        <figcaption class="bubble">골라 주면 제가 표정으로 답할게요!</figcaption>
+      </figure>
       <div class="samples">
         <button type="button" class="chip" data-mood="good">😊 괜찮아요</button>
         <button type="button" class="chip" data-mood="soso">😐 그저 그래요</button>
@@ -54,6 +61,10 @@
     <section id="try" class="panel" aria-labelledby="try-title">
       <h2 id="try-title">위기 신호 감지 체험</h2>
       <p class="muted">아래에 문장을 입력하면 마으미 서버의 <code>/safety/check</code> API가 판단합니다. 입력 내용은 저장되지 않아요.</p>
+      <figure class="mascot" id="try-mascot" data-emotion="idle">
+        <img src="assets/character/curious.png" alt="궁금해하는 마으미" width="88" height="88">
+        <figcaption class="bubble">오늘 마음은 어때요? 한 문장만 들려줘요.</figcaption>
+      </figure>
       <form id="check-form">
         <label for="message" class="sr-only">메시지</label>
         <textarea id="message" rows="3" maxlength="500" placeholder="예: 오늘 시험 끝나서 기분 좋아!" required></textarea>
@@ -100,6 +111,7 @@
   <script src="js/identity.js"></script>
   <script src="js/tracker.js"></script>
   <script src="js/crisis.js"></script>
+  <script src="js/character.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
