@@ -1,6 +1,6 @@
 /* 마으미 웹 데모 — 화면 조립
  * 기능 모듈: js/flags.js(플래그·A/B), js/identity.js(익명 ID), js/tracker.js(이벤트), js/crisis.js(판정 화면),
- *           js/character.js(감정별 캐릭터 표정), js/auth.js(로그인), js/diary.js·js/drawpad.js(일기)
+ *           js/character.js(감정별 캐릭터 표정), js/auth.js(로그인), js/diary.js·js/drawpad.js(일기), js/talk.js(마음 대화)
  * 설정: 배포 시 생성되는 config.js(window.MAEUMI_CONFIG)
  */
 (function () {
@@ -14,6 +14,7 @@
   var Auth = window.MaeumiAuth;
   var Drawpad = window.MaeumiDrawpad;
   var Diary = window.MaeumiDiary;
+  var Talk = window.MaeumiTalk;
 
   var cfg = window.MAEUMI_CONFIG || {};
   var API = (cfg.apiBase || '').replace(/\/+$/, '');
@@ -193,6 +194,125 @@
     });
   });
 
+  // ── 메인 탭: 마음 대화 / 그림일기·글 일기 ───────────────────────────────
+  var TABS = ['talk', 'diary'];
+  function showTab(name, scroll) {
+    if (TABS.indexOf(name) === -1) return;
+    TABS.forEach(function (t) {
+      var on = t === name;
+      var btn = $('main-tab-' + t);
+      btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
+      $(t).hidden = !on;
+    });
+    if (scroll) {
+      var bar = document.querySelector('.main-tabs');
+      if (bar.scrollIntoView) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-main-tab]'), function (btn, i, all) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-main-tab');
+      showTab(name);
+      // 주소에 #talk / #diary 를 남겨 새로고침·공유해도 같은 탭 (?as= 같은 쿼리는 유지)
+      history.replaceState(null, '', window.location.pathname + window.location.search + '#' + name);
+    });
+    // ← → 키로 탭 이동 (WAI-ARIA 탭 패턴)
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+      next.focus();
+      next.click();
+    });
+  });
+  function tabFromHash() {
+    var name = (window.location.hash || '').replace('#', '');
+    if (TABS.indexOf(name) !== -1) { showTab(name, true); return true; }
+    return false;
+  }
+  window.addEventListener('hashchange', tabFromHash);
+
+  // ── 마음 대화 ────────────────────────────────────────────────────────────
+  var talk = Talk.create();
+  var TALK_DELAY = cfg.talkDelayMs == null ? 700 : cfg.talkDelayMs;
+
+  function talkMessage(role, text, emotion, helpLines) {
+    var li = document.createElement('li');
+    li.className = 'msg msg-' + role;
+    if (role === 'bot') {
+      var face = document.createElement('img');
+      face.className = 'msg-face';
+      face.src = Character.src(emotion || 'happy');
+      face.alt = '';
+      face.width = 44;
+      face.height = 44;
+      li.appendChild(face);
+    }
+    var bubble = document.createElement('div');
+    bubble.className = 'msg-bubble' + (emotion === 'crisis' ? ' msg-crisis' : '');
+    var p = document.createElement('p');
+    p.textContent = text;
+    bubble.appendChild(p);
+    if (helpLines && Object.keys(helpLines).length) {
+      var ul = document.createElement('ul');
+      ul.className = 'msg-help';
+      Object.keys(helpLines).forEach(function (name) {
+        var item = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = 'tel:' + helpLines[name];
+        a.className = 'btn btn-call';
+        a.textContent = '📞 ' + name + ' ' + helpLines[name];
+        a.addEventListener('click', function () { tracker.track('help_click', { props: { number: helpLines[name], from: 'talk' } }); });
+        item.appendChild(a);
+        ul.appendChild(item);
+      });
+      bubble.appendChild(ul);
+    }
+    li.appendChild(bubble);
+    $('talk-log').appendChild(li);
+    $('talk-log').scrollTop = $('talk-log').scrollHeight;
+    return li;
+  }
+
+  function talkReset() {
+    $('talk-log').textContent = '';
+    talk = Talk.create();
+    talkMessage('bot', Talk.GREETING, 'happy');
+  }
+
+  function talkSend(text) {
+    text = String(text || '').trim();
+    if (!text) return;
+    talkMessage('user', text);
+    $('talk-input').value = '';
+    $('talk-send').disabled = true;
+    var typing = talkMessage('bot', '…', 'curious');
+    typing.classList.add('msg-typing');
+    setTimeout(function () {
+      typing.remove();
+      var r = talk.respond(text);
+      talkMessage('bot', r.text, r.emotion, r.crisis ? r.help_lines : null);
+      $('talk-send').disabled = false;
+    }, TALK_DELAY);
+  }
+
+  $('talk-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    talkSend($('talk-input').value);
+  });
+  $('talk-input').addEventListener('keydown', function (e) {
+    // 한글 조합 중 Enter 는 글자 확정용이라 보내지 않는다
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      if (!$('talk-send').disabled) talkSend($('talk-input').value);
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-talk-sample]'), function (b) {
+    b.addEventListener('click', function () { if (!$('talk-send').disabled) talkSend(b.getAttribute('data-talk-sample')); });
+  });
+  $('talk-clear').addEventListener('click', talkReset);
+  talkReset();
+
   // ── 로그인 (브라우저 데모) ───────────────────────────────────────────────
   var auth = Auth.create({ storage: storage || noStorage });
   var authMode = 'login';
@@ -267,7 +387,7 @@
       if (!r.ok) { $('auth-msg').textContent = r.error; return; }
       closeAuth();
       updateAccount();
-      document.getElementById('diary').scrollIntoView && document.getElementById('diary').scrollIntoView({ behavior: 'smooth' });
+      showTab('diary', true);
     });
   });
 
@@ -397,6 +517,7 @@
   });
 
   updateAccount();
+  tabFromHash();
 
   // 테스트·디버깅용 노출
   window.MaeumiApp = { state: state, tracker: tracker, userId: userId, ready: flagsReady, auth: auth, drawpad: pad };
