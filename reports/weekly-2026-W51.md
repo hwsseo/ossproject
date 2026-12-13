@@ -1,6 +1,6 @@
 # 📊 DORA 주간 보고서 — 2026년 51주차
 
-> 기간: 2026-12-14 ~ 2026-12-20 · 생성: 2026-12-14 02:54 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
+> 기간: 2026-12-14 ~ 2026-12-20 · 생성: 2026-12-14 03:07 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
 
 ![DORA dashboard](../metrics/dora-dashboard.png)
 
@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **6.4회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **20 min** (중앙값) | 🟢 Elite | ▼ 0.0h (개선) |
+| 🚀 배포 빈도 (Deployment Frequency) | **6.7회 / 주** | 🔵 High | ▲ 0.2회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **20 min** (중앙값) | 🟢 Elite | 변화 없음 |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **26회** (성공 26 · 실패 0), 복구 0회
+- 전체 배포 **27회** (성공 27 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [34](https://github.com/hwsseo/ossproject/actions/runs/49144748436) | 12-14 03:07 | ✅ 성공 | `adff82c` feat(web): 그림일기·글 일기, 로그인 화면, 분홍 테마 | 6 min |
 | [33](https://github.com/hwsseo/ossproject/actions/runs/49143387692) | 12-14 02:54 | ✅ 성공 | `2d62ed2` feat(web): 대화 감정에 맞춰 마으미 캐릭터 표정·말풍선 변경 | 2 min |
 | [32](https://github.com/hwsseo/ossproject/actions/runs/49142822387) | 12-14 02:49 | ✅ 성공 | `09f18e7` feat(web): 마으미 캐릭터 감정 표현 이미지 12종 추가 | 20.5 h |
 
