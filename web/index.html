@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>마으미 · AI 마음 돌봄</title>
-  <meta name="theme-color" content="#2f8f6a">
+  <meta name="theme-color" content="#d94f86">
   <meta name="description" content="마으미(Maeumi) — 하루의 마음을 털어놓고, 위험 신호가 보이면 도움 기관을 먼저 안내하는 마음 돌봄 서비스 웹 데모">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
 </head>
@@ -14,13 +14,27 @@
   <div id="env-banner" class="env-banner" hidden></div>
   <div id="maint-banner" class="maint-banner" hidden>🔧 지금 서비스 점검 중이에요. 일부 기능이 느릴 수 있어요. 급한 도움은 109로 연락하세요.</div>
 
+  <nav class="topbar" aria-label="계정">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">🌸 마으미</a>
+      <div class="account">
+        <span id="auth-user" class="auth-user" hidden></span>
+        <button type="button" class="chip" id="login-open">로그인</button>
+        <button type="button" class="chip" id="logout-btn" hidden>로그아웃</button>
+      </div>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">
       <p class="eyebrow">AI 마음 돌봄 &amp; 감정 기록</p>
       <h1>오늘의 마음,<br>마으미에게 털어놓아요</h1>
       <p class="lead">하루의 마음을 대화로 정리하고, 힘든 신호가 보이면 일반 답변보다 <strong>도움 기관 안내를 먼저</strong> 보여 줍니다.</p>
-      <a class="btn" href="#try">위기 감지 체험하기</a>
+      <div class="hero-actions">
+        <a class="btn" href="#diary">오늘 일기 쓰기</a>
+        <a class="btn btn-ghost" href="#try">위기 감지 체험하기</a>
+      </div>
       </div>
       <img class="hero-mascot" src="assets/character/happy.png" alt="반갑게 인사하는 마으미 캐릭터" width="220" height="220">
     </div>
@@ -33,13 +47,78 @@
         <p>오늘 있었던 일을 편하게 이야기하면 공감하는 답을 돌려줍니다.</p>
       </article>
       <article class="card">
-        <h2>📊 감정 기록</h2>
-        <p>감정 변화와 자주 나온 고민을 주간 리포트로 돌아봅니다.</p>
+        <h2>📔 그림일기 · 글 일기</h2>
+        <p>글로 적거나 그림으로 그려서 하루의 마음을 남겨요.</p>
       </article>
       <article class="card">
         <h2>🆘 위기 신호 감지</h2>
         <p>위험 표현이 보이면 109 · 1577-0199 안내를 가장 먼저 보여 줍니다.</p>
       </article>
+    </section>
+
+    <section id="diary" class="panel" aria-labelledby="diary-title">
+      <h2 id="diary-title">마음 일기장</h2>
+      <div id="diary-locked">
+        <figure class="mascot" data-emotion="idle">
+          <img src="assets/character/excited.png" alt="일기를 기다리는 마으미" width="88" height="88">
+          <figcaption class="bubble">로그인하면 나만의 그림일기와 글 일기를 쓸 수 있어요!</figcaption>
+        </figure>
+        <button type="button" class="btn" id="diary-login">로그인하고 일기 쓰기</button>
+      </div>
+
+      <div id="diary-app" hidden>
+        <figure class="mascot" id="diary-mascot" data-emotion="idle">
+          <img src="assets/character/curious.png" alt="궁금해하는 마으미" width="88" height="88">
+          <figcaption class="bubble">오늘은 어떤 하루였어요?</figcaption>
+        </figure>
+
+        <div class="tabs" role="tablist" aria-label="일기 종류">
+          <button type="button" role="tab" class="tab" id="tab-text" data-diary-tab="text" aria-selected="true" aria-controls="diary-form">✏️ 글 일기</button>
+          <button type="button" role="tab" class="tab" id="tab-drawing" data-diary-tab="drawing" aria-selected="false" aria-controls="diary-form">🎨 그림일기</button>
+        </div>
+
+        <form id="diary-form" class="diary-form" role="tabpanel" aria-labelledby="tab-text" novalidate>
+          <div class="field-row">
+            <label class="field">날짜
+              <input type="date" id="diary-date" required>
+            </label>
+            <label class="field field-grow"><span>제목 <span class="muted small">(선택)</span></span>
+              <input type="text" id="diary-title-input" maxlength="40" placeholder="예: 시험 끝난 날">
+            </label>
+          </div>
+
+          <fieldset class="moods">
+            <legend>오늘 기분 <span class="muted small">(고르지 않으면 글을 보고 마으미가 골라요)</span></legend>
+            <div class="samples wrap-chips" id="diary-moods"></div>
+          </fieldset>
+
+          <div id="draw-area" hidden>
+            <div class="toolbar" role="toolbar" aria-label="그림 도구">
+              <div class="swatches" id="pen-colors"></div>
+              <label class="size">굵기 <input type="range" id="pen-size" min="2" max="24" value="6"></label>
+              <button type="button" class="chip" id="pen-eraser" aria-pressed="false">🧽 지우개</button>
+              <button type="button" class="chip" id="pen-undo">↶ 되돌리기</button>
+              <button type="button" class="chip" id="pen-clear">새로 그리기</button>
+            </div>
+            <canvas id="draw-canvas" class="draw-canvas" width="720" height="480" aria-label="그림일기 그림판"></canvas>
+          </div>
+
+          <label class="field">
+            <span id="diary-text-label">오늘 이야기</span>
+            <textarea id="diary-text" rows="5" maxlength="2000" placeholder="오늘 있었던 일, 느낀 마음을 편하게 적어 보세요."></textarea>
+          </label>
+
+          <div class="row">
+            <p class="muted small" id="diary-msg" aria-live="polite"></p>
+            <button type="submit" class="btn" id="diary-save">일기 저장하기</button>
+          </div>
+        </form>
+
+        <div id="diary-help" class="result" aria-live="polite" hidden></div>
+
+        <h3 class="list-title">나의 일기 <span class="badge" id="diary-count">0</span></h3>
+        <div id="diary-list" class="diary-list"></div>
+      </div>
     </section>
 
     <section id="checkin" class="panel" aria-labelledby="checkin-title" hidden>
@@ -99,6 +178,32 @@
     </aside>
   </main>
 
+  <div id="auth-dialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="auth-close" aria-label="닫기">×</button>
+      <img class="modal-mascot" src="assets/character/love.png" alt="" width="96" height="96">
+      <h2 id="auth-title">마으미에 로그인</h2>
+      <div class="tabs" role="tablist" aria-label="로그인 또는 회원가입">
+        <button type="button" role="tab" class="tab" data-auth-mode="login" aria-selected="true">로그인</button>
+        <button type="button" role="tab" class="tab" data-auth-mode="signup" aria-selected="false">회원가입</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label class="field">닉네임
+          <input type="text" id="auth-name" autocomplete="username" maxlength="20" required>
+        </label>
+        <label class="field">비밀번호
+          <input type="password" id="auth-pw" autocomplete="current-password" required>
+        </label>
+        <label class="field" id="auth-pw2-field" hidden>비밀번호 확인
+          <input type="password" id="auth-pw2" autocomplete="new-password">
+        </label>
+        <p class="form-error" id="auth-msg" role="alert"></p>
+        <button type="submit" class="btn btn-block" id="auth-submit">로그인</button>
+      </form>
+      <p class="muted small notice">🔒 이 데모는 계정과 일기를 <strong>지금 쓰는 브라우저에만</strong> 저장해요(서버 전송 없음). 다른 사이트에서 쓰는 비밀번호는 사용하지 마세요.</p>
+    </div>
+  </div>
+
   <footer class="wrap footer">
     <span id="build-info">build: -</span>
     · <span id="flag-info">flags: -</span>
@@ -112,6 +217,9 @@
   <script src="js/tracker.js"></script>
   <script src="js/crisis.js"></script>
   <script src="js/character.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/drawpad.js"></script>
+  <script src="js/diary.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ window.MAEUMI_CONFIG = {
 EOF
 
 # 최소 검사: 필요한 파일이 모두 있는지
-for f in index.html style.css app.js config.js flags.json js/flags.js js/identity.js js/tracker.js js/crisis.js js/character.js assets/character/happy.png assets/character/curious.png assets/character/worried.png; do
+for f in index.html style.css app.js config.js flags.json js/flags.js js/identity.js js/tracker.js js/crisis.js js/character.js js/auth.js js/drawpad.js js/diary.js assets/character/happy.png assets/character/curious.png assets/character/worried.png; do
   test -s "$OUT/$f" || { echo "❌ $f 없음"; exit 1; }
 done
 echo "✅ 웹 빌드 완료 → $OUT (env=$ENV_NAME, api=${API:-없음}, commit=${COMMIT:0:7})"
