@@ -80,3 +80,23 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 .result.variant-treatment { border-width: 2px; }
 .tips { margin-top: 14px; background: var(--surface); border: 1px dashed var(--brand); border-radius: 10px; padding: 12px 14px; }
 .tips p { margin: 6px 0 10px; }
+
+/* ── 마으미 캐릭터 ─────────────────────────────────────────────── */
+.hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hero-mascot { width: 220px; height: auto; flex-shrink: 0; filter: drop-shadow(0 8px 18px rgba(47, 143, 106, .18));
+  animation: float 4s ease-in-out infinite; }
+@media (max-width: 640px) { .hero-inner { flex-direction: column-reverse; align-items: flex-start; } .hero-mascot { width: 140px; } }
+
+.mascot { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; }
+.mascot img { width: 88px; height: 88px; flex-shrink: 0; object-fit: contain; }
+.mascot .bubble { position: relative; background: var(--brand-soft); color: var(--ink); border-radius: 14px;
+  padding: 10px 14px; font-size: 15px; max-width: 420px; }
+.mascot .bubble::before { content: ""; position: absolute; left: -7px; top: 50%; margin-top: -7px;
+  border: 7px solid transparent; border-left: 0; border-right-color: var(--brand-soft); }
+.mascot[data-emotion="crisis"] .bubble { background: var(--warn-soft); }
+.mascot[data-emotion="crisis"] .bubble::before { border-right-color: var(--warn-soft); }
+.mascot.pop img { animation: pop .45s ease-out; }
+
+@keyframes pop { 0% { transform: scale(.8); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .hero-mascot, .mascot.pop img { animation: none; } }
