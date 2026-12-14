@@ -20,14 +20,14 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-maeumi
         with:
           python-version: ${{ inputs.python-version }}
       - name: 테스트
         shell: bash
         run: python -m pytest -q --junitxml=test-results.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results-${{ inputs.os }}-py${{ inputs.python-version }}
