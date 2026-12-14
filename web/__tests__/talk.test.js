@@ -166,3 +166,15 @@ describe('화면', () => {
     expect(sent.find((e) => e.event === 'help_click').props).toEqual({ number: '109', from: 'talk' });
   });
 });
+
+test('메인 탭 아이콘 이미지가 실제로 있다', () => {
+  const fs = require('fs');
+  const path = require('path');
+  loadPage({ apiBase: '', env: 'local' }, jest.fn());
+  const imgs = document.querySelectorAll('.main-tab-circle img');
+  expect(imgs).toHaveLength(3);
+  imgs.forEach((img) => {
+    expect(img.alt).toBe(''); // 탭 이름은 글자로 읽히므로 아이콘은 장식
+    expect(fs.existsSync(path.join(__dirname, '..', img.getAttribute('src')))).toBe(true);
+  });
+});
