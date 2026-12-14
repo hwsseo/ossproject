@@ -519,6 +519,69 @@
   updateAccount();
   tabFromHash();
 
+  // ── 첫 화면 인트로: 마으미 인사 문장을 차례로 보여 준 뒤 회원가입 창 ─────────────
+  // 로그인하지 않은 방문자에게만, 브라우저 세션당 한 번 (새로고침마다 반복되지 않게)
+  var INTRO_LINES = [
+    { text: '안녕하세요, 저는 마으미예요!', face: 'happy', alt: '인사하는 마으미' },
+    { text: '기쁜 일, 슬픈 일, 고민 다 저에게 털어놓을 준비 되셨나요?', face: 'curious', alt: '궁금해하는 마으미' },
+    { text: '마으미에게 오신 것을 환영해요!', face: 'love', alt: '하트 눈의 마으미' }
+  ];
+  var INTRO_MS = cfg.introMs == null ? 2600 : cfg.introMs;
+  var INTRO_SEEN = 'maeumi_intro_seen';
+  var introTimer = null;
+  var introIndex = -1;
+
+  function introLine(i) {
+    var line = INTRO_LINES[i];
+    var p = $('intro-line');
+    p.classList.remove('show');
+    void p.offsetWidth; // 같은 요소에 애니메이션을 다시 걸기 위해
+    p.textContent = line.text;
+    p.classList.add('show');
+    var face = $('intro-face');
+    face.src = Character.src(line.face);
+    face.alt = line.alt;
+    face.classList.remove('pop');
+    void face.offsetWidth;
+    face.classList.add('pop');
+    Array.prototype.forEach.call(document.querySelectorAll('.intro-dots span'), function (d, k) {
+      d.classList.toggle('on', k === i);
+    });
+  }
+
+  function introNext() {
+    introIndex += 1;
+    if (introIndex >= INTRO_LINES.length) { finishIntro(); return; }
+    introLine(introIndex);
+    introTimer = setTimeout(introNext, INTRO_MS);
+  }
+
+  function finishIntro() {
+    if ($('intro').hidden) return;
+    clearTimeout(introTimer);
+    try { window.sessionStorage.setItem(INTRO_SEEN, '1'); } catch (e) { /* 무시 */ }
+    $('intro').hidden = true;
+    document.body.classList.remove('modal-open');
+    if (!auth.current()) openAuth('signup');
+  }
+
+  function startIntro() {
+    var seen = false;
+    try { seen = window.sessionStorage.getItem(INTRO_SEEN) === '1'; } catch (e) { /* 무시 */ }
+    if (cfg.intro === false || seen || auth.current()) return false;
+    $('intro').hidden = false;
+    document.body.classList.add('modal-open');
+    $('intro-skip').focus();
+    introNext();
+    return true;
+  }
+
+  $('intro-skip').addEventListener('click', finishIntro);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('intro').hidden) { e.stopImmediatePropagation(); finishIntro(); }
+  }, true);
+  startIntro();
+
   // 테스트·디버깅용 노출
   window.MaeumiApp = { state: state, tracker: tracker, userId: userId, ready: flagsReady, auth: auth, drawpad: pad };
 })();
