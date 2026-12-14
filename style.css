@@ -189,8 +189,10 @@ body.modal-open { overflow: hidden; }
   transform: scale(1.06); box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 14%, transparent), 0 10px 22px rgba(184, 48, 106, .18); }
 .main-tab:focus-visible { outline: none; }
 .main-tab:focus-visible .main-tab-circle { outline: 3px solid var(--accent); outline-offset: 3px; }
+.main-tab-circle img { width: 66%; height: 66%; object-fit: contain; }
+.main-tab[aria-selected="true"] .main-tab-circle img { animation: pop .45s ease-out; }
 @media (max-width: 480px) { .main-tab-circle { width: 74px; height: 74px; font-size: 30px; } .main-tab-label { font-size: 13px; } }
-@media (prefers-reduced-motion: reduce) { .main-tab-circle { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .main-tab-circle { transition: none; } .main-tab[aria-selected="true"] .main-tab-circle img { animation: none; } }
 
 /* ── 마음 대화 ───────────────────────────────────────────────── */
 .talk-head { display: flex; justify-content: space-between; align-items: center; }
