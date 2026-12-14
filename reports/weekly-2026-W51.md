@@ -1,6 +1,6 @@
 # 📊 DORA 주간 보고서 — 2026년 51주차
 
-> 기간: 2026-12-14 ~ 2026-12-20 · 생성: 2026-12-14 21:38 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
+> 기간: 2026-12-14 ~ 2026-12-20 · 생성: 2026-12-15 05:29 KST · 계산 범위: 최근 30일 · 자동 생성 (GitHub Actions)
 
 ![DORA dashboard](../metrics/dora-dashboard.png)
 
@@ -8,17 +8,18 @@
 
 | 지표 | 값 | 성과 등급 | 지난 측정 대비 |
 |---|---|---|---|
-| 🚀 배포 빈도 (Deployment Frequency) | **7.4회 / 주** | 🟢 Elite | ▼ 0.2회 (악화) |
-| ⏱️ 변경 리드타임 (Lead Time for Changes) | **17 min** (중앙값) | 🟢 Elite | 변화 없음 |
+| 🚀 배포 빈도 (Deployment Frequency) | **7.6회 / 주** | 🟢 Elite | ▲ 0.1회 (개선) |
+| ⏱️ 변경 리드타임 (Lead Time for Changes) | **19 min** (중앙값) | 🟢 Elite | ▲ 0.0h (악화) |
 | 💥 변경 실패율 (Change Failure Rate) | **0.0%** | 🟢 Elite | 변화 없음 |
 | 🛠️ 평균 복구 시간 (MTTR) | **N/A** | ⚪ N/A | — |
 
-- 전체 배포 **31회** (성공 31 · 실패 0), 복구 0회
+- 전체 배포 **32회** (성공 32 · 실패 0), 복구 0회
 
 ## 2. 이번 주 배포 기록
 
 | # | 완료 시각 (KST) | 결과 | 커밋 | 리드타임 |
 |---|---|---|---|---|
+| [39](https://github.com/hwsseo/ossproject/actions/runs/49385305640) | 12-15 05:29 | ✅ 성공 | `6704a63` feat(web): 첫 화면 인트로 — 마으미 인사 3문장 후 회원가입 창 | 7.8 h |
 | [38](https://github.com/hwsseo/ossproject/actions/runs/49146827868) | 12-14 03:26 | ✅ 성공 | `2c3c5af` fix(web): 배포 직후 예전 CSS·JS 캐시가 섞이지 않게 버전 쿼리 추가 | 1 min |
 | [37](https://github.com/hwsseo/ossproject/actions/runs/49146635472) | 12-14 03:24 | ✅ 성공 | `557ccc0` feat(web): 위기 신호 감지를 세 번째 탭으로, 메인 탭을 동그라미 버튼으로 | 2 min |
 | [36](https://github.com/hwsseo/ossproject/actions/runs/49146019891) | 12-14 03:19 | ✅ 성공 | `0fca776` feat(web): 메인 화면을 마음 대화 / 그림일기·글 일기 탭으로 개편 | 3 min |
