@@ -216,3 +216,27 @@ body.modal-open { overflow: hidden; }
 .talk-form { display: flex; gap: 10px; align-items: flex-end; }
 .talk-form textarea { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .msg-typing .msg-bubble p { animation: none; } .talk-log { scroll-behavior: auto; } }
+
+/* ── 첫 화면 인트로 ─────────────────────────────────────────── */
+.intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(circle at 50% 35%, #ffe3ee 0, var(--bg) 60%); }
+@media (prefers-color-scheme: dark) { .intro { background: radial-gradient(circle at 50% 35%, var(--brand-soft) 0, var(--bg) 65%); } }
+.intro[hidden] { display: none; }
+.intro-inner { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 560px; }
+.intro-mascot { width: min(280px, 70vw); height: auto; filter: drop-shadow(0 14px 26px rgba(217, 79, 134, .25));
+  animation: float 4s ease-in-out infinite; }
+.intro-mascot.pop { animation: pop .5s ease-out, float 4s ease-in-out .5s infinite; }
+.intro-line { min-height: 3.2em; margin: 18px 0 8px; font-size: clamp(20px, 4.6vw, 28px); font-weight: 800;
+  line-height: 1.45; color: var(--ink); opacity: 0; }
+.intro-line.show { animation: introIn .6s ease-out forwards; }
+.intro-dots { display: flex; gap: 8px; margin: 6px 0 26px; }
+.intro-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); transition: background .2s, width .2s; }
+.intro-dots span.on { width: 24px; border-radius: 9px; background: var(--brand); }
+.intro-skip { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; }
+.intro-skip:hover, .intro-skip:focus-visible { color: var(--brand); background: var(--brand-soft); outline: none; }
+@keyframes introIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-mascot, .intro-mascot.pop { animation: none; }
+  .intro-line.show { animation: none; opacity: 1; }
+}

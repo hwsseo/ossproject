@@ -22,6 +22,12 @@ async function userWithVariant(request, variant) {
   throw new Error(`${variant} 사용자를 찾지 못함`);
 }
 
+test.describe('기능 시나리오', () => {
+  // 첫 화면 인트로(→ 회원가입 창)는 이미 본 상태로 시작한다. 인트로 자체는 아래 별도 시나리오에서 검사
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => window.sessionStorage.setItem('maeumi_intro_seen', '1'));
+  });
+
 test('treatment 사용자: 위기 판정 → 전화 버튼 → 실험 지표 집계', async ({ page, request }) => {
   const user = await userWithVariant(request, 'treatment');
   const before = await (await request.get(`${API}/experiments/crisis_ui_v2/summary`)).json();
@@ -69,4 +75,28 @@ test('control 사용자: 기존 위기 화면 (전화 큰 버튼 없음)', async
   await page.getByRole('button', { name: '판단하기' }).click();
   await expect(page.locator('#result')).toContainText('도움이 필요할 수 있는 표현');
   await expect(page.locator('.btn-call')).toHaveCount(0);
+});
+});
+
+test('첫 방문: 마으미 인사 3문장이 차례로 나온 뒤 회원가입 창이 열린다', async ({ page }) => {
+  await page.goto('/');
+  const intro = page.getByRole('dialog', { name: '마으미 소개' });
+  await expect(intro).toBeVisible();
+  await expect(page.locator('#intro-line')).toHaveText('안녕하세요, 저는 마으미예요!');
+  await expect(page.locator('#intro-line')).toHaveText(/털어놓을 준비 되셨나요/, { timeout: 5000 });
+  await expect(page.locator('#intro-line')).toHaveText('마으미에게 오신 것을 환영해요!', { timeout: 5000 });
+  await expect(intro).toBeHidden({ timeout: 5000 });
+  await expect(page.locator('#auth-dialog')).toBeVisible();
+  await expect(page.locator('#auth-title')).toHaveText('마으미 회원가입');
+
+  // 새로고침하면 같은 세션에서는 인트로를 다시 보여 주지 않는다
+  await page.reload();
+  await expect(intro).toBeHidden();
+});
+
+test('인트로 건너뛰기 → 바로 회원가입 창', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '건너뛰기 →' }).click();
+  await expect(page.locator('#auth-dialog')).toBeVisible();
+  await expect(page.locator('#auth-pw2-field')).toBeVisible();
 });

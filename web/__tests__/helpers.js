@@ -8,7 +8,8 @@ function loadPage(config, fetchImpl, scripts) {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   const body = html.split('<body>')[1].split('</body>')[0].replace(/<script[\s\S]*?<\/script>/g, '');
   document.body.innerHTML = body;
-  window.MAEUMI_CONFIG = config;
+  // 첫 화면 인트로는 기본으로 끄고, 인트로 테스트에서만 켠다
+  window.MAEUMI_CONFIG = Object.assign({ intro: false }, config);
   global.fetch = fetchImpl;
   window.fetch = fetchImpl;
   const list = scripts || pageScripts(html);
