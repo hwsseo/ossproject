@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T18:27:08+00:00",
+  "generated_at": "2026-12-14T12:38:49+00:00",
   "metrics": {
-    "deployment_frequency_per_week": 7.64,
+    "deployment_frequency_per_week": 7.44,
     "lead_time_hours_median": 0.29,
     "change_failure_rate_pct": 0.0,
     "mttr_hours": null,
@@ -13,7 +13,7 @@
       "currently_failing": false
     },
     "window_days": 30,
-    "span_days": 28.42
+    "span_days": 29.17
   },
   "levels": {
     "deployment_frequency": "Elite",
