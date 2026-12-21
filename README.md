@@ -89,14 +89,14 @@ render.yaml Render Blueprint (인프라 정의)
 <!-- AGILE:START -->
 ## 🏃 애자일 지표 (자동 갱신)
 
-> 최근 갱신: 2026-12-14 22:53 KST · [최신 애자일 보고서](reports/agile-2026-W51.md) · [원본 JSON](metrics/agile-latest.json)
+> 최근 갱신: 2026-12-21 14:20 KST · [최신 애자일 보고서](reports/agile-2026-W52.md) · [원본 JSON](metrics/agile-latest.json)
 
-![Agile dashboard](metrics/agile-dashboard.png?v=1797256400)
+![Agile dashboard](metrics/agile-dashboard.png?v=1797830435)
 
 | 지표 | 값 | 설명 |
 |---|---|---|
-| ⏱️ Cycle Time | **1 min** (중앙값) · 평균 7 min | 이슈 생성 → 완료까지 걸린 시간 |
-| 🏃 Velocity | **스프린트 5: 4pt** (진행 중) · 평균 2.5pt | 2주 스프린트마다 끝낸 Story Point |
-| 🔥 Burndown · M1 · 기반 구축 + AI 대화 | **29%** 완료 (10/34pt, D--29) | — |
-| 🔥 Burndown · M2 · 감정 기록 + 위기 감지 + 배포 | **0%** 완료 (0/21pt, D--1) | — |
+| ⏱️ Cycle Time | **2 min** (중앙값) · 평균 1.1 h | 이슈 생성 → 완료까지 걸린 시간 |
+| 🏃 Velocity | **스프린트 6: 0pt** (진행 중) · 평균 3.2pt | 2주 스프린트마다 끝낸 Story Point |
+| 🔥 Burndown · M1 · 기반 구축 + AI 대화 | **29%** 완료 (10/34pt, D--36) | — |
+| 🔥 Burndown · M2 · 감정 기록 + 위기 감지 + 배포 | **0%** 완료 (0/21pt, D--8) | — |
 <!-- AGILE:END -->
