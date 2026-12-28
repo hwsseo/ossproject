@@ -26,7 +26,7 @@ jobs:
     name: 🐍 pytest + coverage
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-maeumi
       - name: ruff
         run: ruff check server tests
@@ -51,7 +51,7 @@ jobs:
           tail = pathlib.Path("pytest.txt").read_text().strip().splitlines()[-1:] if pathlib.Path("pytest.txt").exists() else []
           print("\n" + "".join(tail))
           EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: python-coverage
@@ -67,8 +67,8 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -85,7 +85,7 @@ jobs:
             console.log(["## 🌐 웹 커버리지 (기준 80%)", "| 항목 | % | 커버 |", "|---|---|---|",
               row("lines"), row("statements"), row("functions"), row("branches")].join("\n"));
           ' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: web-coverage

@@ -34,7 +34,7 @@ jobs:
       API: ${{ vars.MAEUMI_API_URL }}
       WEB: https://hwsseo.github.io/ossproject/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: 점검
         id: check
@@ -46,7 +46,7 @@ jobs:
           cat uptime.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: 결과 보관
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: uptime-${{ github.run_id }}
           path: uptime.json

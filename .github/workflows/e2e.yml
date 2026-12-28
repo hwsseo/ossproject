@@ -30,9 +30,9 @@ jobs:
       E2E_WEB_URL: http://127.0.0.1:5500
       E2E_FORCE_FAIL: ${{ inputs.force_fail && '1' || '0' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-maeumi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -69,7 +69,7 @@ jobs:
 
       - name: 실패 시 스크린샷·트레이스·리포트 업로드
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-failure-${{ github.run_id }}
           path: |
