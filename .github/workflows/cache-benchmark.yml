@@ -16,8 +16,8 @@ jobs:
   benchmark:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: ① 캐시 없이 설치 (최적화 전)
@@ -30,7 +30,7 @@ jobs:
           echo "t=$(python -c "print(round($e-$s,2))")" >> "$GITHUB_OUTPUT"
       - name: pip 캐시 복원 (actions/cache)
         id: restore
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: pip-${{ runner.os }}-${{ hashFiles('requirements-dev.txt') }}

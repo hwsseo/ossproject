@@ -23,8 +23,8 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install matplotlib==3.11.2
@@ -36,7 +36,7 @@ jobs:
           python scripts/analyze_ab.py | tee headline.txt
           python scripts/evaluate_personas.py | tee -a headline.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: experiment-report
           path: |
