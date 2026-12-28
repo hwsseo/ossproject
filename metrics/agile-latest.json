@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-21T05:20:35+00:00",
-  "cycle_time_hours_median": 0.04,
-  "cycle_time_hours_mean": 1.1,
+  "generated_at": "2026-12-28T06:03:09+00:00",
+  "cycle_time_hours_median": 0.07,
+  "cycle_time_hours_mean": 1.66,
   "current_sprint": 6,
-  "current_sprint_points": 0,
+  "current_sprint_points": 1,
   "avg_velocity": 3.2,
   "velocity": [
     {
@@ -50,8 +50,8 @@
       "sprint": 6,
       "start": "2026-12-21",
       "end": "2027-01-03",
-      "points": 0,
-      "issues": 0,
+      "points": 1,
+      "issues": 1,
       "in_progress": true
     }
   ],
@@ -65,7 +65,7 @@
       "progress_pct": 29.4,
       "remaining_points": 24,
       "ideal_remaining_today": null,
-      "days_left": -36,
+      "days_left": -43,
       "actual": [
         {
           "date": "2026-10-15",
@@ -336,7 +336,7 @@
       "progress_pct": 0.0,
       "remaining_points": 21,
       "ideal_remaining_today": null,
-      "days_left": -8,
+      "days_left": -15,
       "actual": [
         {
           "date": "2026-10-15",
@@ -824,13 +824,31 @@
     }
   ],
   "counts": {
-    "issues": 30,
-    "closed": 9,
-    "open": 21,
-    "points_total": 68,
-    "points_done": 16
+    "issues": 32,
+    "closed": 10,
+    "open": 22,
+    "points_total": 70,
+    "points_done": 17
   },
   "issues": [
+    {
+      "number": 54,
+      "title": "🚨 서비스 장애: 12/26 17:32 KST",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-26T08:32:28+00:00",
+      "closed": "2026-12-26T15:14:12+00:00",
+      "cycle_hours": 6.7
+    },
+    {
+      "number": 53,
+      "title": "📊 주간 실험 보고서 2026-W52 — crisis_ui_v2",
+      "points": 1,
+      "milestone": null,
+      "created": "2026-12-21T05:33:36+00:00",
+      "closed": null,
+      "cycle_hours": null
+    },
     {
       "number": 48,
       "title": "🚨 서비스 장애: 12/19 13:58 KST",
